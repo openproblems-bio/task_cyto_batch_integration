@@ -102,9 +102,7 @@
 
 * Added `ratio_multiplication` (PR #153)
 
-* Added `minmax`, which scales each marker to the range 0 to 1 separately within each batch (PR #154).
-
-* Added `percentile_normalisation`, which scales each marker per batch so its 5th percentile becomes 0 and its 95th percentile becomes 1 by default.
+* Added `minmax`, which scales each marker to the range 0 to 1 separately within each batch, and and `percentile_normalisation` which scales each marker based on each batch's 5th and 95th percentile (PR #154).
 
 ## MAJOR CHANGES
 
