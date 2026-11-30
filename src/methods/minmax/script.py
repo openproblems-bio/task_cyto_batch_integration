@@ -19,11 +19,16 @@ adata = subset_nocontrols(ad.read_h5ad(par["input"]))
 
 adata_df = adata.to_df(layer="preprocessed").astype(float)
 markers = adata.var_names[adata.var["to_correct"]]
+batch = adata.obs["batch"].astype(str)
 
-print("Scaling each marker across all batches using MinMax scaler", flush=True)
+print("Scaling each marker within each batch using MinMax scaler", flush=True)
 
-# Fit one scaler per marker using cells from all batches and then fit transform.
-adata_df[markers] = MinMaxScaler().fit_transform(adata_df[markers])
+# Fit one scaler per marker per batch, using only the cells from that batch.
+for batch_label in batch.unique():
+    in_batch = batch == batch_label
+    adata_df.loc[in_batch, markers] = MinMaxScaler().fit_transform(
+        adata_df.loc[in_batch, markers]
+    )
 
 print("Write output AnnData to file", flush=True)
 output = ad.AnnData(

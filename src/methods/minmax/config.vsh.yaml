@@ -2,14 +2,12 @@ __merge__: ../../api/comp_method.yaml
 
 name: minmax
 label: Min-Max
-summary: "Scales each marker to the range 0 to 1 using its min and max from all batches."
+summary: "Scales each marker to the range 0 to 1 separately per batch."
 description: |
-  For every marker, compute the smallest (min) and largest (max) value for that marker
-  using cells from all batches. 
+  For each marker and batch, compute the smallest (min) and largest (max) value
+  for that marker using only the cells from that batch.
   Then scale each value x using (x - min) / (max - min).
-  After this, the range of values for every marker is [0, 1] across the entire dataset. 
-  The implementation uses scikit-learn's MinMaxScaler, fitting one model per marker.
-  Only markers marked "to_correct" in the input AnnData are scaled.
+  The implementation uses scikit-learn's MinMaxScaler, fitting one model per marker per batch.
 references:
   doi:
     - 10.1007/978-0-387-84858-7

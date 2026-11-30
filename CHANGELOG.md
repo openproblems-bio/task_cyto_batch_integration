@@ -102,7 +102,7 @@
 
 * Added `ratio_multiplication` (PR #153)
 
-* Added `minmax`, which scales each marker to the range 0 to 1 using its min and max across all batches (PR #154).
+* Added `minmax`, which scales each marker to the range 0 to 1 separately within each batch (PR #154).
 
 ## MAJOR CHANGES
 
