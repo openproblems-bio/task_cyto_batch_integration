@@ -104,6 +104,8 @@
 
 * Added `minmax`, which scales each marker to the range 0 to 1 separately within each batch (PR #154).
 
+* Added `percentile_normalisation`, which scales each marker per batch so its 5th percentile becomes 0 and its 95th percentile becomes 1 by default.
+
 ## MAJOR CHANGES
 
 * Removed `methods/cytovi` from the benchmark. The implementation is preserved in the `add-cytovi-implementation` branch to be revisited in the near future (PR #124).

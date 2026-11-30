@@ -1,0 +1,53 @@
+__merge__: ../../api/comp_method.yaml
+
+name: percentile_normalisation
+label: Percentile Normalisation
+summary: "Scales each marker per batch based on low and high percentiles."
+description: |
+  For each marker and batch, compute a low percentile (q_low) and a high percentile (q_high)
+  for that marker using only the cells from that batch.
+  Then scale each value x using (x - q_low) / (q_high - q_low).
+  If q_low and q_high are equal for a marker in a batch, the marker is not scaled for that batch.
+references:
+  doi:
+    - 10.1007/978-0-387-84858-7
+  bibtex:
+    - |
+      @book{hastie2009elements,
+        title={The Elements of Statistical Learning: Data Mining, Inference, and Prediction},
+        author={Hastie, Trevor and Tibshirani, Robert and Friedman, Jerome},
+        edition={2},
+        series={Springer Series in Statistics},
+        publisher={Springer New York},
+        year={2009},
+        doi={10.1007/978-0-387-84858-7}
+      }
+
+links:
+  documentation: https://github.com/openproblems-bio/task_cyto_batch_integration
+  repository: https://github.com/openproblems-bio/task_cyto_batch_integration
+
+arguments:
+  - name: "--q_low"
+    type: double
+    default: 5
+    description: "Low percentile (0 to 100)"
+  - name: "--q_high"
+    type: double
+    default: 95
+    description: "High percentile (0 to 100)"
+
+resources:
+  - type: python_script
+    path: script.py
+  - path: /src/utils/helper_functions.py
+
+engines:
+  - type: docker
+    image: openproblems/base_python:1
+
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [lowtime, lowmem, lowcpu]
