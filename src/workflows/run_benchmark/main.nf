@@ -21,6 +21,8 @@ methods = [
   harmonypy,
   limma_remove_batch_effect,
   rpca,
+  minmax,
+  ratio_multiplication
 ]
 
 // construct list of metrics

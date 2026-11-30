@@ -1,0 +1,45 @@
+__merge__: ../../api/comp_method.yaml
+
+name: minmax
+label: Min-Max
+summary: "Scales each marker to the range 0 to 1 using its min and max from all batches."
+description: |
+  For every marker, compute the smallest (min) and largest (max) value for that marker
+  using cells from all batches. 
+  Then scale each value x using (x - min) / (max - min).
+  After this, the range of values for every marker is [0, 1] across the entire dataset. 
+  The implementation uses scikit-learn's MinMaxScaler, fitting one model per marker.
+  Only markers marked "to_correct" in the input AnnData are scaled.
+references:
+  doi:
+    - 10.1007/978-0-387-84858-7
+  bibtex:
+    - |
+      @book{hastie2009elements,
+        title={The Elements of Statistical Learning: Data Mining, Inference, and Prediction},
+        author={Hastie, Trevor and Tibshirani, Robert and Friedman, Jerome},
+        edition={2},
+        series={Springer Series in Statistics},
+        publisher={Springer New York},
+        year={2009},
+        doi={10.1007/978-0-387-84858-7}
+      }
+
+links:
+  documentation: https://github.com/openproblems-bio/task_cyto_batch_integration
+  repository: https://github.com/openproblems-bio/task_cyto_batch_integration
+
+resources:
+  - type: python_script
+    path: script.py
+  - path: /src/utils/helper_functions.py
+
+engines:
+  - type: docker
+    image: openproblems/base_python:1
+
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [lowtime, lowmem, lowcpu]

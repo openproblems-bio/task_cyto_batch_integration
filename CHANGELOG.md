@@ -102,6 +102,8 @@
 
 * Added `ratio_multiplication` (PR #153)
 
+* Added `minmax`, which scales each marker to the range 0 to 1 using its min and max across all batches (PR #154).
+
 ## MAJOR CHANGES
 
 * Removed `methods/cytovi` from the benchmark. The implementation is preserved in the `add-cytovi-implementation` branch to be revisited in the near future (PR #124).
