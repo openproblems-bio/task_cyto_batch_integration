@@ -102,6 +102,8 @@
 
 * Added `ratio_multiplication` (PR #153)
 
+* Replaced the ad-hoc metric runners in `scripts/adhoc_runs` with `scripts/run_benchmark/run_subset_local.sh`. It runs the benchmark workflow locally on the methods and metrics listed at the top of the script.
+
 ## MAJOR CHANGES
 
 * Removed `methods/cytovi` from the benchmark. The implementation is preserved in the `add-cytovi-implementation` branch to be revisited in the near future (PR #124).
