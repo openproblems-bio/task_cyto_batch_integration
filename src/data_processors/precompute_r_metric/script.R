@@ -1,4 +1,4 @@
-library(anndata, quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 library(FlowSOM, quietly = TRUE)
 library(flowCore, quietly = TRUE)
 
@@ -20,7 +20,7 @@ source(paste0(meta$resources_dir, "/helper_functions.R"))
 source(paste0(meta$resources_dir, "/helper.R"))
 
 cat("Reading input file\n")
-unintegrated <- anndata::read_h5ad(par[["input_unintegrated"]]) |>
+unintegrated <- anndataR::read_h5ad(par[["input_unintegrated"]]) |>
   subset_nocontrols()
 
 # ── Abundance preservation ──────────────────────────────────────────────────
@@ -31,8 +31,8 @@ fsom_param <- get_flowsom_parameters(unintegrated)
 dataset_param <- get_dataset_parameters(unintegrated)
 
 cat("Cluster each unintegrated batch separately and compute MEM scores\n")
-unintegrated_b1 <- unintegrated[unintegrated$obs$batch == dataset_param$batch_1, ]$copy()
-unintegrated_b2 <- unintegrated[unintegrated$obs$batch == dataset_param$batch_2, ]$copy()
+unintegrated_b1 <- unintegrated[unintegrated$obs$batch == dataset_param$batch_1, ]$as_InMemoryAnnData()
+unintegrated_b2 <- unintegrated[unintegrated$obs$batch == dataset_param$batch_2, ]$as_InMemoryAnnData()
 
 cat("Clustering and computing MEM scores for batch 1\n")
 clustering_b1 <- cluster_and_calculate_mem(
@@ -148,7 +148,7 @@ cluster_id_per_cell <- rbind(
   )
 )
 
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
   shape = c(0L, 0L),
   uns = list(
     # Results for each R metric are kept under that metric's name, so more
@@ -168,7 +168,9 @@ output <- anndata::AnnData(
 
       # rows are batch 1 clusters, columns are markers.
       # The metric maps each integrated split cluster onto these.
-      batch1_mem = as.data.frame(clustering_b1$mem),
+      # need to use sanitise_column_names because if there are "/" in marker names 
+      # h5ad file will complain when writing
+      batch1_mem = sanitise_column_names(as.data.frame(clustering_b1$mem)),
       # batch 1 clusters that are mutually matched to a batch 2 cluster and
       # differentially abundant in both batches.
       retained_cluster_b1 = retained_clusters_b1,

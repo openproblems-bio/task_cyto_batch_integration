@@ -118,6 +118,9 @@ dependencies:
   - name: methods/cytonorm
   - name: methods/batchadjust
   - name: methods/rpca
+  - name: methods/minmax
+  - name: methods/percentile_normalisation
+  - name: methods/ratio_multiplication
   - name: metrics/emd
   - name: metrics/ratio_consistent_peaks
   - name: metrics/average_batch_r2
