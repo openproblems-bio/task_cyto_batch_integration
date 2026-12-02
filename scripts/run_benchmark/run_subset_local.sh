@@ -11,8 +11,8 @@
 #   3. h5ad/, the integrated splits, metric outputs and precomputed files made in this run.
 
 # Methods and metrics to run, as names of folders in src/methods, src/control_methods and src/metrics.
-METHODS='["harmonypy", "combat"]'
-METRICS='["functional_marker_preservation"]'
+METHODS='["percentile_normalisation"]'
+METRICS='["ratio_consistent_peaks"]'
 
 # Datasets to run on. Change this if you store the full dataset elsewhere.
 # Replace the ** with a specific dataset name to run only that dataset.
