@@ -10,7 +10,8 @@ par <- list(
     n_neighbours = 50
 )
 meta <- list(
-    name = "rpca"
+    name = "rpca",
+    resources_dir = "src/utils"
 )
 ## VIASH END
 
@@ -42,7 +43,7 @@ seurat_objs <- lapply(batches, function(batch) {
         input_adata$var$to_correct
     ]
     # batch <- batches[1]
-    mat <- Matrix::as.matrix(adata_batch$layers["preprocessed"])
+    mat <- Matrix::as.matrix(adata_batch$layers[["preprocessed"]])
 
     # have to transpose so cells are columns..
     mat <- Matrix::t(mat)
