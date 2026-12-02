@@ -31,7 +31,7 @@ fset <- anndata_to_fcs(adata)
 
 cat("Run gaussNorm\n")
 for(marker in markers_to_correct){
-  print(marker)
+  cat("Correcting marker: ", marker, "\n")
   pass<- tryCatch({
     fset <- gaussNorm(fset, channel.names = marker)$flowset},
     error = function(e) {FALSE})
@@ -43,6 +43,11 @@ for(marker in markers_to_correct){
 }
 # Concatenate all flowFrames in a FlowSet
 integrated_matrix <- fsApply(fset,exprs)
+
+# Need to match the colnames of the integrated matrix to the original adata.var_names
+# as otherwise anndataR will complain
+channel_to_colname_map <- setNames(adata$var_names, adata$var$channel)
+colnames(integrated_matrix) <- unname(channel_to_colname_map[colnames(integrated_matrix)])
 
 cat("Write output AnnData to file\n")
 output <- anndataR::AnnData(
