@@ -1,4 +1,4 @@
-library(anndata)
+requireNamespace("anndataR", quietly = TRUE)
 requireNamespace("limma", quietly = TRUE)
 
 ## VIASH START
@@ -14,7 +14,7 @@ meta <- list(
 source(paste0(meta$resources_dir, "/helper_functions.R"))
 
 cat("Reading input files\n")
-input <- anndata::read_h5ad(par[["input"]]) |>
+input <- anndataR::read_h5ad(par[["input"]]) |>
   subset_nocontrols()
 
 cat("Subset data\n")
@@ -32,7 +32,7 @@ output <- Matrix::t(output)
 output <- cbind(output, data_not_correct$layers[["preprocessed"]])
 
 cat("Write output AnnData to file\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
   obs = input$obs[, integer(0)],
   var = input$var[colnames(output), integer(0)],
   layers = list(integrated = output),

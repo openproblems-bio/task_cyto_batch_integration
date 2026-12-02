@@ -1,5 +1,5 @@
 requireNamespace("flowCore", quietly = TRUE)
-requireNamespace("anndata", quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 requireNamespace("Biobase", quietly = TRUE)
 requireNamespace("CytoNorm", quietly = TRUE)
 requireNamespace("FlowSOM", quietly = TRUE)
@@ -29,7 +29,7 @@ print(paste0("Using temp dir: ", tmp_path))
 on.exit(clean_temp_dir(tmp_path))
 
 cat("Reading input files\n")
-adata <- anndata::read_h5ad(par[["input"]])
+adata <- anndataR::read_h5ad(par[["input"]])
 
 # subset the input depending on which controls are used
 if (par[["controls"]] == "none") {
@@ -161,7 +161,7 @@ cat("Preparing output anndata\n")
 norm_mat <- flowCore::fsApply(norm_fset_all, exprs)
 colnames(norm_mat) <- adata$var_names
 
-norm_mat <- anndata::AnnData(
+norm_mat <- anndataR::AnnData(
     obs = adata$obs[, integer(0)],
     var = adata$var[colnames(norm_mat), integer(0)],
     layers = list(integrated = norm_mat),

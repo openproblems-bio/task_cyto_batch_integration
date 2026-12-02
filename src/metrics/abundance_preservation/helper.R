@@ -440,9 +440,11 @@ process_integrated_split <- function(
   # mean that its nearest cluster in b2 is cluster 2. 
   # so keep it simple, just compare with b1.
   # note, mem_rmsd_for_clusters is a list. 
-  
+
+  # Need to run sanitise_column_names for mem_query because b1_mem would have
+  # been sanitised by precompute_r_metric() before being written to h5ad.
   mem_rmsd_for_clusters <- find_nearest_by_mem(
-    mem_query = clustering$mem, 
+    mem_query = sanitise_column_names(clustering$mem),
     mem_reference = b1_mem
   )
 
