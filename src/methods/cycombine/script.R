@@ -1,5 +1,5 @@
 requireNamespace("cyCombine", quietly = TRUE)
-requireNamespace("anndata", quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 
 ## VIASH START
 par <- list(
@@ -19,7 +19,7 @@ meta <- list(
 source(paste0(meta$resources_dir, "/helper_functions.R"))
 
 cat("Reading input files\n")
-input_adata <- anndata::read_h5ad(par[["input"]])
+input_adata <- anndataR::read_h5ad(par[["input"]])
 
 # subset the input depending on which controls are used
 if (par[["controls"]] == "none") {
@@ -120,7 +120,7 @@ df_output <- cbind(
 # reorder column to match input_adata
 df_output <- df_output[, input_adata$var_names]
 
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
     obs = input_adata$obs[, integer(0)],
     var = input_adata$var[colnames(df_output), integer(0)],
     layers = list(integrated = as.matrix(df_output)),

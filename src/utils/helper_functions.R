@@ -87,7 +87,7 @@ subset_nocontrols <- function(adata) {
     cat("Subsetting to remove all control samples.\n")
     cat("Anndata shape before subsetting: ", dim(adata), "\n")
     # Subset the adata to remove cells where is_control != 0
-    adata_subset = adata[adata$obs$is_control == 0, ]$copy()
+    adata_subset = adata[adata$obs$is_control == 0, ]$as_InMemoryAnnData()
     cat("Anndata shape after subsetting: ", dim(adata_subset), "\n")
     cat("Samples in the subsetted anndata: ", unique(adata_subset$obs$sample), "\n")
     return(adata_subset)
@@ -118,7 +118,7 @@ subset_onecontrol <- function(adata, which_control = 1) {
     cat("Subsetting to keep only non-control samples and control sample", which_control, ".\n")
     cat("Anndata shape before subsetting: ", dim(adata), "\n")
     # Subset the adata to keep cells where is_control == which_control
-    adata_subset = adata[adata$obs$is_control %in% c(which_control, 0), ]$copy()
+    adata_subset = adata[adata$obs$is_control %in% c(which_control, 0), ]$as_InMemoryAnnData()
     cat("Anndata shape after subsetting: ", dim(adata_subset), "\n")
     cat("Samples in the subsetted anndata: ", unique(adata_subset$obs$sample), "\n")
     return(adata_subset)
