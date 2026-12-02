@@ -1,5 +1,5 @@
 library(flowCore)
-library(anndata)
+requireNamespace("anndataR", quietly = TRUE)
 library(flowStats)
 
 ## VIASH START
@@ -22,13 +22,12 @@ print(paste0("Using temp dir: ", tmp_path))
 on.exit(clean_temp_dir(tmp_path))
 
 cat("Reading input files\n")
-adata <- anndata::read_h5ad(par[["input"]]) |> 
+adata <- anndataR::read_h5ad(par[["input"]]) |> 
   subset_nocontrols()
 markers_to_correct <- as.vector(adata$var$channel[adata$var$to_correct])
 
 cat("Creating FlowSet from Anndata\n")
 fset <- anndata_to_fcs(adata)
-print(fset)
 
 cat("Run gaussNorm\n")
 for(marker in markers_to_correct){
@@ -46,7 +45,7 @@ for(marker in markers_to_correct){
 integrated_matrix <- fsApply(fset,exprs)
 
 cat("Write output AnnData to file\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
   obs = adata$obs[,integer(0)],
   var = adata$var[adata$var_names, integer(0)],
   layers = list(integrated = integrated_matrix),

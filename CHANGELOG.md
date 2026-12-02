@@ -283,3 +283,5 @@
 * Fix check cell_type_in_both to > 0 (instead of 1) and some spelling mistakes in print.
 
 * Updated anndata version to 0.12 in lisi metric to support NULL writing (PR #139)
+
+* Switched every R method, metric and the `precompute_r_metric` processor from the `anndata` R package to `anndataR`. The `openproblems/base_r:1` image no longer includes `anndata`, and installing it next to the bundled `anndataR` breaks `read_h5ad`. Subsets that are changed afterwards are now turned into their own AnnData object with `$as_InMemoryAnnData()`, because `anndataR` subsets are read-only views.

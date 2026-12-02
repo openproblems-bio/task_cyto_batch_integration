@@ -1,4 +1,4 @@
-requireNamespace("anndata", quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 requireNamespace("Seurat", quietly = TRUE)
 
 ## VIASH START
@@ -19,7 +19,7 @@ options(future.globals.maxSize = 25 * 1024^3)  # 25 GiB
 source(paste0(meta$resources_dir, "/helper_functions.R"))
 
 cat("Reading input files\n")
-input_adata <- anndata::read_h5ad(par[["input"]]) |>
+input_adata <- anndataR::read_h5ad(par[["input"]]) |>
   subset_nocontrols()
 
 cat("Preparing input Anndata\n")
@@ -149,7 +149,7 @@ batch_corrected_mat <- batch_corrected_mat[
 ]
 
 cat("Write output AnnData to file\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
     obs = input_adata$obs[, integer(0)],
     var = input_adata$var[colnames(batch_corrected_mat), integer(0)],
     layers = list(integrated = batch_corrected_mat),

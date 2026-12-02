@@ -1,4 +1,4 @@
-library(anndata)
+requireNamespace("anndataR", quietly = TRUE)
 library(flowCore)
 ## VIASH START
 par <- list(
@@ -42,7 +42,7 @@ on.exit(clean_temp_dir(tmp_dir))
 
 
 cat("Reading input files\n")
-input <- anndata::read_h5ad(par[["input"]])
+input <- anndataR::read_h5ad(par[["input"]])
 
 # keep only the first control group when using one control
 if (par[["controls"]] == "one") {
@@ -57,8 +57,10 @@ original_id_in_var <- "Original_ID" %in% input$var_names
 input <- add_original_id(input)
 
 cat("Split cells\n")
-input_controls <- input[input$obs$is_control != 0, ]
-input_no_controls <- input[input$obs$is_control == 0, ]
+# Subsetting gives a read-only view, so each subset is turned into its own AnnData object.
+# The sample names in obs are changed below, which a view does not allow.
+input_controls <- input[input$obs$is_control != 0, ]$as_InMemoryAnnData()
+input_no_controls <- input[input$obs$is_control == 0, ]$as_InMemoryAnnData()
 
 print("Cells in control sample:")
 print(unique(input_controls$obs$sample))
@@ -153,7 +155,7 @@ if (!original_id_in_var) {
 }
 
 cat("Write output AnnData to file\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
   obs = input$obs[, integer(0)],
   var = input$var[colnames(corrected_matrix), integer(0)],
   layers = list(integrated = corrected_matrix),

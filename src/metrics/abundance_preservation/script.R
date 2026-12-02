@@ -1,4 +1,4 @@
-library(anndata, quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 library(FlowSOM, quietly = TRUE)
 library(flowCore, quietly = TRUE)
 
@@ -22,14 +22,14 @@ source(paste0(meta$resources_dir, "/helper.R"))
 
 cat("Reading input files\n")
 
-unintegrated <- anndata::read_h5ad(par[["input_unintegrated"]])
+unintegrated <- anndataR::read_h5ad(par[["input_unintegrated"]])
 
-integrated_s1 <- anndata::read_h5ad(par[["input_integrated_split1"]]) |>
+integrated_s1 <- anndataR::read_h5ad(par[["input_integrated_split1"]]) |>
   get_obs_var_for_integrated(u_adata = unintegrated, split_id = 1) |>
   subset_markers_tocorrect() |>
   subset_nocontrols()
 
-integrated_s2 <- anndata::read_h5ad(par[["input_integrated_split2"]]) |>
+integrated_s2 <- anndataR::read_h5ad(par[["input_integrated_split2"]]) |>
   get_obs_var_for_integrated(u_adata = unintegrated, split_id = 2) |>
   subset_markers_tocorrect() |>
   subset_nocontrols()
@@ -38,7 +38,7 @@ integrated_s2 <- anndata::read_h5ad(par[["input_integrated_split2"]]) |>
 # cluster matching) was pre-computed once per
 # dataset by the precompute_r_metric component.
 cat("Reading precomputed unintegrated results\n")
-precomputed <- anndata::read_h5ad(par[["input_precomputed_r_metric"]])$uns$abundance_preservation
+precomputed <- anndataR::read_h5ad(par[["input_precomputed_r_metric"]])$uns$abundance_preservation
 precomputed_param <- precomputed$parameters
 
 SIGNIFICANCE_THRESHOLD <- precomputed_param$significance_threshold
@@ -119,7 +119,7 @@ cluster_da_split2 <- data.frame(
   stringsAsFactors = FALSE
 )
 
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
   shape = c(0L, 0L),
   uns = list(
     dataset_id = integrated_s1$uns$dataset_id,
