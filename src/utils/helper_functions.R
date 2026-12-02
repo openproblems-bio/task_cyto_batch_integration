@@ -172,3 +172,17 @@ get_flowsom_parameters <- function(adata) {
 get_lineage_markers <- function(adata) {
     return(rownames(adata$var)[adata$var$marker_type == "lineage"])
 }
+
+#' Replace every "/" in the column names of a table with "_".
+#'
+#' This is needed because h5ad file will not allow any dataframe column to have
+#' "/" as name. Marker like "F4/80#BV786" will cause an error if 
+#' written to the h5ad file.
+#'
+#' @param df (rows, columns) data frame whose column names may contain "/"
+#' @return the same data frame with "/" replaced by "_" in its column names
+#'
+sanitise_column_names <- function(df) {
+    colnames(df) <- gsub("/", "_", colnames(df), fixed = TRUE)
+    df
+}

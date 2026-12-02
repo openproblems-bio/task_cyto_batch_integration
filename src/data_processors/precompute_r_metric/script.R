@@ -168,7 +168,9 @@ output <- anndataR::AnnData(
 
       # rows are batch 1 clusters, columns are markers.
       # The metric maps each integrated split cluster onto these.
-      batch1_mem = as.data.frame(clustering_b1$mem),
+      # need to use sanitise_column_names because if there are "/" in marker names 
+      # h5ad file will complain when writing
+      batch1_mem = sanitise_column_names(as.data.frame(clustering_b1$mem)),
       # batch 1 clusters that are mutually matched to a batch 2 cluster and
       # differentially abundant in both batches.
       retained_cluster_b1 = retained_clusters_b1,

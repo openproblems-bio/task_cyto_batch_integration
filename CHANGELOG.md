@@ -104,6 +104,7 @@
 
 * Added `minmax`, which scales each marker to the range 0 to 1 separately within each batch, and and `percentile_normalisation` which scales each marker based on each batch's 5th and 95th percentile (PR #154).
 * Replaced the ad-hoc metric runners in `scripts/adhoc_runs` with `scripts/run_benchmark/run_subset_local.sh`. It runs the benchmark workflow locally on the methods and metrics listed at the top of the script.
+* Added `ratio_multiplication` (PR #153)  
 
 ## MAJOR CHANGES
 
@@ -169,7 +170,13 @@
   Temp folders are now created by a new helper function which will create a subdirectory under `meta[["temp_dir"]]`. 
   This will be used as the temp directory (PR #119).
 
-* Change inconsistent peaks metrics to consistent peaks (PR #119). 
+* Change inconsistent peaks metrics to consistent peaks (PR #119).
+
+* Migrate every R method, metric and the `precompute_r_metric` processor from the `anndata` R package to `anndataR`.
+  This is needed because `openproblems/base_r:1` image no longer includes `anndata` in the image (it is now using `anndataR`) (PR #155)
+
+* Replaced the ad-hoc metric runners in `scripts/adhoc_runs` with `scripts/run_benchmark/run_subset_local.sh`.
+  It runs the benchmark workflow locally on the methods and metrics listed at the top of the script (PR #155).
 
 ## MINOR CHANGES
 
@@ -284,5 +291,3 @@
 * Fix check cell_type_in_both to > 0 (instead of 1) and some spelling mistakes in print.
 
 * Updated anndata version to 0.12 in lisi metric to support NULL writing (PR #139)
-
-* Switched every R method, metric and the `precompute_r_metric` processor from the `anndata` R package to `anndataR`. The `openproblems/base_r:1` image no longer includes `anndata`, and installing it next to the bundled `anndataR` breaks `read_h5ad`. Subsets that are changed afterwards are now turned into their own AnnData object with `$as_InMemoryAnnData()`, because `anndataR` subsets are read-only views.

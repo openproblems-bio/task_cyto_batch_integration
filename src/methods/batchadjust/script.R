@@ -17,8 +17,10 @@ source("src/utils/helper_functions.R")
 ## VIASH END
 
 source(paste0(meta$resources_dir, "/utils.R"))
-source(paste0(meta$resources_dir, "/anndata_to_fcs.R"))
 source(paste0(meta$resources_dir, "/BatchAdjust.R"))
+
+# when testing locally, use the 2 source commands in the viash block to source these.
+source(paste0(meta$resources_dir, "/anndata_to_fcs.R"))
 source(paste0(meta$resources_dir, "/helper_functions.R"))
 
 tmp_dir <- get_temp_dir(meta)
@@ -49,9 +51,7 @@ if (par[["controls"]] == "one") {
   input <- subset_onecontrol(input)
 }
 
-#use Original_ID column to restore cell order after I/O operations
-# input$layers["preprocessed"][, "Original_ID"] <- seq(1, dim(input)[1])
-
+# use Original_ID column to restore cell order after I/O operations
 original_id_in_var <- "Original_ID" %in% input$var_names
 
 input <- add_original_id(input)
@@ -136,25 +136,31 @@ print(list.files(output_dir))
 cat("Reading FCS files\n")
 fs <- read.flowSet(path = output_dir, pattern = "*.fcs")
 fs_all <- as(fs, "flowFrame")
-corrected_matrix <- as.data.frame(exprs(fs_all))
+corrected_matrix <- as.matrix(exprs(fs_all))
 # Remove column created when converting to flowframe
-corrected_matrix$Original <- NULL
+corrected_matrix <- corrected_matrix[, colnames(corrected_matrix) != "Original", drop = FALSE]
 colnames(corrected_matrix) <- input$var_names
 
 cat("Converting to Anndata + ordering check\n")
 # Sort cells and check order
-corrected_matrix <- corrected_matrix[order(corrected_matrix$Original_ID), ]
-order_check <- corrected_matrix$Original_ID == input$layers[['preprocessed']][, 'Original_ID']
+corrected_matrix <- corrected_matrix[order(corrected_matrix[, "Original_ID"]), , drop = FALSE]
+order_check <- corrected_matrix[, "Original_ID"] == input$layers[['preprocessed']][, 'Original_ID']
 if (FALSE %in% order_check) {
   stop("Failed in restoring indexing")
 }
 
+# rownames of the matrix have to be the same as the obs_names of the input adata
+# otherwise the anndataR creation will fail with mismatch obs_names and layer rownames
+rownames(corrected_matrix) <- input$obs_names
+
 # Remove Original_ID if it was not there in the beginning
+# Note, there is a function in the beginning which add original id if it 
+# does not exist in the input data. hence this is needed to clean up.
 if (!original_id_in_var) {
-    corrected_matrix$Original_ID <- NULL
+    corrected_matrix <- corrected_matrix[, colnames(corrected_matrix) != "Original_ID", drop = FALSE]
 }
 
-cat("Write output AnnData to file\n")
+cat("Creating output AnnData\n")
 output <- anndataR::AnnData(
   obs = input$obs[, integer(0)],
   var = input$var[colnames(corrected_matrix), integer(0)],
@@ -169,7 +175,7 @@ output <- anndataR::AnnData(
   )
 )
 
-print(output)
+cat("Write output AnnData to file\n")
 output$write_h5ad(par[["output"]], compression = "gzip")
 
 cat("Written anndata of shape ", dim(output), " to file: ", par[["output"]], "\n")
