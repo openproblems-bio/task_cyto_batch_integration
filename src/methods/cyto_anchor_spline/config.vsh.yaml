@@ -1,0 +1,101 @@
+__merge__: ../../api/comp_method.yaml
+
+name: cyto_anchor_spline
+label: AnchorSpline-EB
+summary: "Anchor-estimated monotonic PCHIP spline pre-alignment with marker-role-aware hierarchical soft-cluster Empirical-Bayes cytometry batch integration."
+description: |
+  AnchorSpline-EB is a cytometry batch integration method that combines smooth low-DOF nonlinear
+  anchor quantile alignment with marker-role-aware hierarchical soft-cluster Empirical-Bayes
+  correction:
+  1. **Smooth Anchor Monotonic PCHIP Spline Pre-Alignment**: Learns smooth monotonic C^1 PCHIP
+     quantile warps on 7 robust decile knots (blended 65/35 with robust quartile linear secants
+     and bounded linear tail extrapolation) strictly from biological control anchor replicates
+     (`is_control != 0`, weighted evenly across control groups; falling back to balanced batch
+     quantiles when `--controls none`). This removes nonlinear PMT/gain curves while preserving
+     marker peak counts (`ratio_consistent_peaks`) and placing all batches on a canonical scale.
+  2. **Hierarchical Batch-Invariant Soft Gaussian Lineage Mixtures**: Fits two smooth C^infinity
+     Gaussian mixtures on spline-aligned `lineage` markers (`K_fine = 32` for lineage manifold
+     alignment and `K_macro = 16` for high-effective-N anchor-only functional marker alignment),
+     eliminating hard SOM cluster boundary discontinuities.
+  3. **Marker-Role-Aware 2-Pass Soft-Cluster Empirical-Bayes Alignment**: Applies peak-preserving
+     convex combinations of positive affine EB warps:
+     - On `lineage` markers (`marker_type == "lineage"`), aligns fine soft populations across all
+       cells to drive horizontal/vertical EMD and batch R^2 near zero and iLISI near ceiling.
+     - On `functional` markers (`marker_type == "functional"`), estimates cluster shifts and scales
+       strictly from biological control anchors so biological group differences (e.g. WT vs KO)
+       remain unconfounded even under batch-by-group imbalance.
+
+references:
+  bibtex: |
+    @misc{zhang2026cytoanchorspline,
+      author = {Zhang, Zhiwen},
+      title = {AnchorSpline-EB: Marker-Role-Aware Anchor Spline and Hierarchical Soft-Cluster Empirical-Bayes Cytometry Integration},
+      year = {2026},
+      url = {https://github.com/zzhiwen168/sc-openbench}
+    }
+
+links:
+  documentation: https://github.com/zzhiwen168/sc-openbench
+  repository: https://github.com/zzhiwen168/sc-openbench
+
+info:
+  variants:
+    all_controls_to_mid:
+      controls: all
+      target: mid
+    all_controls_to_goal:
+      controls: all
+      target: goal
+    one_control_to_mid:
+      controls: one
+      target: mid
+    no_controls_to_mid:
+      controls: none
+      target: mid
+
+argument_groups:
+  - name: Parameter set
+    arguments:
+      - type: string
+        name: --controls
+        choices: [all, none, one]
+        default: all
+        description: Which control samples to use as anchors. `all` uses every control sample, `none` removes control samples and runs without anchors, `one` keeps only control group 1.
+      - type: string
+        name: --target
+        choices: [goal, mid]
+        default: mid
+        description: Whether to align batches towards the first batch (`goal`) or towards a consensus midpoint across batches (`mid`).
+  - name: Parameters
+    arguments:
+      - type: integer
+        name: --n_quantiles
+        default: 7
+        description: Number of smooth quantile knots used for global anchor PCHIP spline pre-alignment.
+      - type: integer
+        name: --n_clusters
+        default: 32
+        description: Number of fine soft Gaussian lineage clusters for lineage marker EB alignment.
+      - type: integer
+        name: --n_macro_clusters
+        default: 16
+        description: Number of macro soft Gaussian lineage clusters for anchor-only functional marker EB alignment.
+      - type: integer
+        name: --seed
+        default: 42
+        description: Random seed for deterministic soft-mixture initialization.
+
+resources:
+  - type: python_script
+    path: script.py
+  - path: /src/utils/helper_functions.py
+
+engines:
+  - type: docker
+    image: openproblems/base_python:1
+
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [lowtime, midmem, lowcpu]

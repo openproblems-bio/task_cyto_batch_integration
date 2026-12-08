@@ -15,6 +15,7 @@ methods = [
   perfect_integration,
   combat,
   cycombine,
+  cyto_anchor_spline,
   gaussnorm,
   batchadjust,
   cytonorm,
