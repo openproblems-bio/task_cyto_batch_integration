@@ -15,6 +15,8 @@
 
 ## NEW FUNCTIONALITY
 
+* Added `methods/cyto_anchor_spline` component: AnchorSpline-EB cytometry batch integration combining smooth anchor PCHIP spline pre-alignment with marker-role-aware hierarchical soft-cluster Empirical-Bayes alignment.
+
 * Initialised repository with API files, readme, and a few test resources.
 
 * Added `methods/harmonypy` component (PR #3).
