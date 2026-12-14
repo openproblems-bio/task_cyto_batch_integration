@@ -1,5 +1,4 @@
 library(flowCore)
-library(anndata)
 library(FlowSOM)
 
 #' @title Create a flowframe and a cell type annotation list from anndata object

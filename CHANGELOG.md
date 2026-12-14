@@ -100,7 +100,7 @@
   - `src/workflows`: `run_benchmark` runs both precompute components for each dataset and passes both files to every metric. The metric then chooses whether to use it or not.
   - `scripts/adhoc_runs`: The ad-hoc metric runners run the precompute once per dataset before running the metric.
 
-* Added `ratio_multiplication` (PR #153)
+* Added `ratio_multiplication` (PR #153)  
 
 ## MAJOR CHANGES
 
@@ -166,7 +166,13 @@
   Temp folders are now created by a new helper function which will create a subdirectory under `meta[["temp_dir"]]`. 
   This will be used as the temp directory (PR #119).
 
-* Change inconsistent peaks metrics to consistent peaks (PR #119). 
+* Change inconsistent peaks metrics to consistent peaks (PR #119).
+
+* Migrate every R method, metric and the `precompute_r_metric` processor from the `anndata` R package to `anndataR`.
+  This is needed because `openproblems/base_r:1` image no longer includes `anndata` in the image (it is now using `anndataR`) (PR #155)
+
+* Replaced the ad-hoc metric runners in `scripts/adhoc_runs` with `scripts/run_benchmark/run_subset_local.sh`.
+  It runs the benchmark workflow locally on the methods and metrics listed at the top of the script (PR #155).
 
 ## MINOR CHANGES
 

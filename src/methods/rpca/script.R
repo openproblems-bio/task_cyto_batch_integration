@@ -1,4 +1,4 @@
-requireNamespace("anndata", quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 requireNamespace("Seurat", quietly = TRUE)
 
 ## VIASH START
@@ -10,7 +10,8 @@ par <- list(
     n_neighbours = 50
 )
 meta <- list(
-    name = "rpca"
+    name = "rpca",
+    resources_dir = "src/utils"
 )
 ## VIASH END
 
@@ -19,7 +20,7 @@ options(future.globals.maxSize = 25 * 1024^3)  # 25 GiB
 source(paste0(meta$resources_dir, "/helper_functions.R"))
 
 cat("Reading input files\n")
-input_adata <- anndata::read_h5ad(par[["input"]]) |>
+input_adata <- anndataR::read_h5ad(par[["input"]]) |>
   subset_nocontrols()
 
 cat("Preparing input Anndata\n")
@@ -42,7 +43,7 @@ seurat_objs <- lapply(batches, function(batch) {
         input_adata$var$to_correct
     ]
     # batch <- batches[1]
-    mat <- Matrix::as.matrix(adata_batch$layers["preprocessed"])
+    mat <- Matrix::as.matrix(adata_batch$layers[["preprocessed"]])
 
     # have to transpose so cells are columns..
     mat <- Matrix::t(mat)
@@ -149,7 +150,7 @@ batch_corrected_mat <- batch_corrected_mat[
 ]
 
 cat("Write output AnnData to file\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
     obs = input_adata$obs[, integer(0)],
     var = input_adata$var[colnames(batch_corrected_mat), integer(0)],
     layers = list(integrated = batch_corrected_mat),
