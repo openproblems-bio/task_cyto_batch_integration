@@ -1,6 +1,7 @@
 import sys
 
 import anndata as ad
+import numpy as np
 
 ## VIASH START
 par = {
@@ -20,9 +21,12 @@ adata = ad.read_h5ad(par["input_unintegrated"])
 adata_split1 = adata[(adata.obs.is_control > 0) | (adata.obs.split == 1)].copy()
 adata_split2 = adata[(adata.obs.is_control > 0) | (adata.obs.split == 2)].copy()
 
+# Set random seed for reproducibility
+rng = np.random.default_rng(seed=42)
+
 print("Randomise features - split 1", flush=True)
 adata_split1.obs["batch_str"] = adata_split1.obs["batch"].astype(str)
-integrated = _randomize_features(adata_split1.layers["preprocessed"])
+integrated = _randomize_features(adata_split1.layers["preprocessed"], rng)
 
 # create new anndata
 output_split1 = ad.AnnData(
@@ -38,7 +42,7 @@ output_split1 = ad.AnnData(
 
 print("Randomise features - split 2", flush=True)
 adata_split2.obs["batch_str"] = adata_split2.obs["batch"].astype(str)
-integrated = _randomize_features(adata_split2.layers["preprocessed"])
+integrated = _randomize_features(adata_split2.layers["preprocessed"], rng)
 # create new anndata
 output_split2 = ad.AnnData(
     obs=adata_split2.obs[[]],
