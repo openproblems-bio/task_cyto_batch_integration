@@ -29,8 +29,7 @@ info:
         * $B$ is the batch covariate
 
 
-        A high value of $\overline{R^2_B}_{global}$ or $\overline{R^2_B}_{cell\ type}$ indicates that the batch variable explains a large portion of the variance in the data, which indicates a higher level of batch effects.
-        A good performance on $\overline{R^2_B}_{global}$ but not on $\overline{R^2_B}_{cell\ type}$ might indicate that the batch effect correction is not addressing cell type specific batch effects.
+        A high value of $\overline{R^2_B}_{cell\ type}$ indicates that the batch variable explains a large portion of the variance in the data, which indicates a higher level of batch effects.
 
       references:
         bibtex:

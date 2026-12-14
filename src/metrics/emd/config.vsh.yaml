@@ -19,7 +19,7 @@ info:
       label: EMD Mean Horizontal
       # A one sentence summary of how this metric works (required). Used when 
       # rendering summary tables.
-      summary: "Mean Earth Mover Distance calculated horizontally across donors for each cell type and marker."
+      summary: "Mean Earth Mover Distance calculated between split 1 and split 2 for the same donor, for each cell type and marker."
       # A multi-line description of how this component works (required). Used
       # when rendering reference documentation.
       description: |
