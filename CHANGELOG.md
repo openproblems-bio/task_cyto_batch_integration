@@ -102,7 +102,7 @@
 
 * Added `ratio_multiplication` (PR #153)  
 
-* Added `minmax`, which scales each marker to the range 0 to 1 separately within each batch, and and `percentile_normalisation` which scales each marker based on each batch's 5th and 95th percentile (PR #154).
+* Added `minmax`, which scales each marker to the range 0 to 1 separately within each batch, `percentile_normalisation` which scales each marker based on each batch's 5th and 95th percentile, and `zscore`, which transforms each marker using z-scores normalisation (mean 0, standard deviation 1) (PR #154).
 * Replaced the ad-hoc metric runners in `scripts/adhoc_runs` with `scripts/run_benchmark/run_subset_local.sh`. It runs the benchmark workflow locally on the methods and metrics listed at the top of the script.
 * Added `ratio_multiplication` (PR #153)  
 

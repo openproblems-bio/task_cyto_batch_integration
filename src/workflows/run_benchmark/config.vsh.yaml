@@ -120,6 +120,7 @@ dependencies:
   - name: methods/rpca
   - name: methods/minmax
   - name: methods/percentile_normalisation
+  - name: methods/zscore
   - name: methods/ratio_multiplication
   - name: metrics/emd
   - name: metrics/ratio_consistent_peaks

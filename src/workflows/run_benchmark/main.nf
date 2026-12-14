@@ -23,6 +23,7 @@ methods = [
   rpca,
   minmax,
   percentile_normalisation,
+  zscore,
   ratio_multiplication
 ]
 
