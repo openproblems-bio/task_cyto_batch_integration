@@ -100,7 +100,7 @@
   - `src/workflows`: `run_benchmark` runs both precompute components for each dataset and passes both files to every metric. The metric then chooses whether to use it or not.
   - `scripts/adhoc_runs`: The ad-hoc metric runners run the precompute once per dataset before running the metric.
 
-* Added `ratio_multiplication` (PR #153)
+* Added `ratio_multiplication` (PR #153)  
 
 * Added `minmax`, which scales each marker to the range 0 to 1 separately within each batch, and and `percentile_normalisation` which scales each marker based on each batch's 5th and 95th percentile (PR #154).
 * Replaced the ad-hoc metric runners in `scripts/adhoc_runs` with `scripts/run_benchmark/run_subset_local.sh`. It runs the benchmark workflow locally on the methods and metrics listed at the top of the script.
