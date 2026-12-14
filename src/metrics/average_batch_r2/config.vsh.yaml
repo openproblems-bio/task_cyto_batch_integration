@@ -6,7 +6,7 @@ name: average_batch_r2
 # Metadata for your component
 info:
   metrics:
-    - name: average_batch_r2_ct
+    - name: average_batch_r2
       # A relatively short label, used when rendering visualisarions (required)
       label: Average Batch R-squared
       # A one sentence summary of how this metric works (required). Used when 

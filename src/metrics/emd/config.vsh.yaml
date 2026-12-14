@@ -14,7 +14,7 @@ info:
   metrics:
       # A unique identifier for your metric (required).
       # Can contain only lowercase letters or underscores.
-    - name: emd_mean_ct_horiz
+    - name: emd_mean_horiz
       # A relatively short label, used when rendering visualisarions (required)
       label: EMD Mean Horizontal
       # A one sentence summary of how this metric works (required). Used when 
@@ -58,7 +58,7 @@ info:
 
       # A unique identifier for your metric (required).
       # Can contain only lowercase letters or underscores.
-    - name: emd_mean_ct_vert
+    - name: emd_mean_vert
       # A relatively short label, used when rendering visualisarions (required)
       label: EMD Mean Vertical
       # A one sentence summary of how this metric works (required). Used when 

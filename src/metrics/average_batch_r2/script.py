@@ -72,18 +72,18 @@ for donor in donor_list:
         r2_info = [*r2_info, *marker_list]
         r2_values = [*r2_values, *r2_list]
 
-average_batch_r2_ct = np.mean(r2_values)
-r2_collection_ct = dict(zip(r2_info, r2_values))  # kept for debugging only
-print("average_batch_r2_ct", average_batch_r2_ct)
+average_batch_r2 = np.mean(r2_values)
+r2_collection = dict(zip(r2_info, r2_values))  # kept for debugging only
+print("average_batch_r2", average_batch_r2)
 
 print("Write output AnnData to file", flush=True)
 output = ad.AnnData(
     uns={
         "dataset_id": integrated_s1.uns["dataset_id"],
         "method_id": integrated_s1.uns["method_id"],
-        "metric_ids": ["average_batch_r2_ct"],
-        "metric_values": [average_batch_r2_ct],
-        "r2_collection_ct": r2_collection_ct,
+        "metric_ids": ["average_batch_r2"],
+        "metric_values": [average_batch_r2],
+        "r2_collection": r2_collection,
     }
 )
 output.write_h5ad(par["output"], compression="gzip")
