@@ -2,6 +2,15 @@
 
 ## BREAKING CHANGES
 
+* Updated the dataset metadata in the `scripts/create_resources` scripts:
+  * All three datasets now use a 20 x 20 FlowSOM grid and 40 clusters (`parameter_som_xdim`, `parameter_som_ydim`, `parameter_num_clusters`).
+  * `batch` is stored as a string in all three datasets. In the Lille dataset, `group` is also stored as a string, and donors are labelled `Mouse_1`, `Mouse_2`, etc.
+  * Renamed the Lille dataset id from `lille_spectral_flow_cytometry` to `mouse_spleen_spectral_flow_cytometry`, and its  dataset name to "Mouse Spleen Spectral Flow Cytometry".
+
+* Renamed `methods/harmonypy` to `methods/harmony`, increase the resource to `midcpu` to leverage new c++ multithreading implementation,
+
+* Renamed three metric ids to drop the `_ct` suffix: `average_batch_r2_ct` is now `average_batch_r2`, `emd_mean_ct_horiz` is now `emd_mean_horiz`, and `emd_mean_ct_vert` is now `emd_mean_vert`. The `r2_collection_ct` entry in the `average_batch_r2` output `uns` is now `r2_collection`.
+
 * Merged the method variant components into parameterised components (PR #142):
   - `methods/cycombine`, `methods/cytonorm` (with `--controls` and `--target` arguments), `methods/batchadjust` (with `--controls`) and `methods/rpca` (with `--target`) replace the 16 `*_all_controls*`/`*_no_controls*`/`*_one_control*`/`*_to_goal`/`*_to_mid` variant components.
   - `workflows/run_benchmark` now runs each parameterised method once per named paramset and tags every score with `paramset_name` and `paramset` (`null` for non-parameterised methods), matching the results_v4 schema. The paramsets default to the `info.variants` in the method configs and can be overridden with the new `--paramsets` yaml file argument.
@@ -218,6 +227,10 @@
 * Remove `metrics/bras` , `metrics/n_inconsitent_peaks` and `control_methods/shuffle_by_cell_type` and `control_methods/batch`
 
 * Switch to `sva::` implementation for `methods/combat` (PR #149)
+
+* `control_methods/shuffle_integration_globally` now shuffles with a fixed seed (42), so its output is the same on every run.
+
+* Corrected some metric descriptions to match implementation (`lisi`, `ratio_consistent_peaks`, `emd_mean_horiz`, `average_batch_r2`).
 
 ## BUG FIXES
 
