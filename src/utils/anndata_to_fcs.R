@@ -1,4 +1,3 @@
-library(anndata)
 library(flowCore)
 library(Biobase)
 library(docstring)

@@ -19,7 +19,6 @@ if (!requireNamespace("gplots", quietly = TRUE)) {
 
 suppressPackageStartupMessages({
   library(cytoMEM)
-  library(anndata)
 })
 source("src/metrics/abundance_preservation/helper.R")
 
@@ -30,7 +29,7 @@ MARKERS <- c("CD19#PE-Cy5", "CD3e#PE", "CD4#BUV496", "CD8a#BUV615", "CD62L#BV421
 
 set.seed(1)
 
-adata <- anndata::read_h5ad(
+adata <- anndataR::read_h5ad(
   "resources_test/task_cyto_batch_integration/mouse_spleen_flow_cytometry_subset/unintegrated.h5ad"
 )
 
