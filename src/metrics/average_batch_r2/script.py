@@ -20,6 +20,7 @@ from helper import batch_r2
 from helper_functions import (
     get_obs_var_for_integrated,
     remove_unlabelled,
+    sanitise_names,
     subset_markers_tocorrect,
     subset_nocontrols,
 )
@@ -69,6 +70,8 @@ for donor in donor_list:
         r2_list, marker_list = batch_r2(s1_view_ct, s2_view_ct)
 
         marker_list = [ct + "_" + donor + "_" + x for x in marker_list]
+        # These become the keys of r2_collection, which h5ad cannot store if they contain "/".
+        marker_list = sanitise_names(marker_list)
         r2_info = [*r2_info, *marker_list]
         r2_values = [*r2_values, *r2_list]
 
