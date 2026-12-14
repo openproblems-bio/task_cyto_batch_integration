@@ -18,7 +18,7 @@ methods = [
   gaussnorm,
   batchadjust,
   cytonorm,
-  harmonypy,
+  harmony,
   limma_remove_batch_effect,
   rpca,
 ]

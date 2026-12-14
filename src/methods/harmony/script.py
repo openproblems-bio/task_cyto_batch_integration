@@ -1,14 +1,15 @@
+import sys
+
 import anndata as ad
 import harmonypy
 import numpy as np
-import sys
 
 ## VIASH START
 par = {
     "input": "resources_test/task_cyto_batch_integration/mouse_spleen_flow_cytometry_subset/censored_split1.h5ad",
     "output": "resources_test/task_cyto_batch_integration/mouse_spleen_flow_cytometry_subset/output_harmony_split1.h5ad",
 }
-meta = {"name": "harmonypy"}
+meta = {"name": "harmony", "cpus": 5}
 ## VIASH END
 
 sys.path.append(meta["resources_dir"])
@@ -34,6 +35,9 @@ out = harmonypy.run_harmony(
     data_mat=adata_to_correct.layers["preprocessed"],
     meta_data=adata_to_correct.obs,
     vars_use="batch_str",
+    # Use as many threads as the number of cpus specified in meta.
+    # Let the default be 0, which lets harmonypy choose the number of threads based on the number of CPUs available.
+    ncores=meta["cpus"] or 0,
 )
 
 # have to add in the uncorrected markers as well
@@ -61,5 +65,9 @@ print("Write output AnnData to file", flush=True)
 out_adata.write_h5ad(par["output"], compression="gzip")
 
 print(
-    "Written anndata of shape ", out_adata.shape, " to file: ", par["output"], flush=True
+    "Written anndata of shape ",
+    out_adata.shape,
+    " to file: ",
+    par["output"],
+    flush=True,
 )
