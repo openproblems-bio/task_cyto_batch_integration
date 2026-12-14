@@ -449,13 +449,13 @@ RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TR
   Rscript -e 'options(warn = 2); if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")' && \
   Rscript -e 'options(warn = 2); if (!requireNamespace("flowCore", quietly = TRUE)) BiocManager::install("flowCore")' && \
   Rscript -e 'options(warn = 2); if (!requireNamespace("Biobase", quietly = TRUE)) BiocManager::install("Biobase")' && \
-  Rscript -e 'options(warn = 2); remotes::install_cran(c("anndata", "docstring"), repos = "https://cran.rstudio.com")' && \
+  Rscript -e 'options(warn = 2); remotes::install_cran(c("docstring"), repos = "https://cran.rstudio.com")' && \
   Rscript -e 'options(warn = 2); remotes::install_github(c("saeyslab/cytoNorm", "saeyslab/FlowSOM"), repos = "https://cran.rstudio.com")'
 
 LABEL org.opencontainers.image.description="Companion container for running component methods cytonorm"
-LABEL org.opencontainers.image.created="2026-11-26T16:20:15Z"
+LABEL org.opencontainers.image.created="2026-12-14T02:09:42Z"
 LABEL org.opencontainers.image.source="https://github.com/saeyslab/CytoNorm"
-LABEL org.opencontainers.image.revision="b9a0bcd5ced175a31a5e91f525496f45235f8635"
+LABEL org.opencontainers.image.revision="1e954efb346df0bd6c289e22f0f9060eab32d394"
 LABEL org.opencontainers.image.version="build_main"
 
 VIASHDOCKER
@@ -1218,7 +1218,7 @@ trap clean_up EXIT
 trap interrupt INT SIGINT
 cat > "\$tempscript" << 'VIASHMAIN'
 requireNamespace("flowCore", quietly = TRUE)
-requireNamespace("anndata", quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 requireNamespace("Biobase", quietly = TRUE)
 requireNamespace("CytoNorm", quietly = TRUE)
 requireNamespace("FlowSOM", quietly = TRUE)
@@ -1276,7 +1276,7 @@ print(paste0("Using temp dir: ", tmp_path))
 on.exit(clean_temp_dir(tmp_path))
 
 cat("Reading input files\\n")
-adata <- anndata::read_h5ad(par[["input"]])
+adata <- anndataR::read_h5ad(par[["input"]])
 
 # subset the input depending on which controls are used
 if (par[["controls"]] == "none") {
@@ -1408,7 +1408,7 @@ cat("Preparing output anndata\\n")
 norm_mat <- flowCore::fsApply(norm_fset_all, exprs)
 colnames(norm_mat) <- adata\$var_names
 
-norm_mat <- anndata::AnnData(
+norm_mat <- anndataR::AnnData(
     obs = adata\$obs[, integer(0)],
     var = adata\$var[colnames(norm_mat), integer(0)],
     layers = list(integrated = norm_mat),

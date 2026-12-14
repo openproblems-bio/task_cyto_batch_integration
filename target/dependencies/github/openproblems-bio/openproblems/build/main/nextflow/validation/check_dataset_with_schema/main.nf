@@ -3050,7 +3050,7 @@ meta = [
         {
           "type" : "file",
           "name" : "--input",
-          "description" : "An input file. Can be an .h5ad, .parquet, .csv, or .tsv file.",
+          "description" : "An input file. Can be an AnnData .h5ad file or .zarr store.",
           "must_exist" : true,
           "create_parent" : true,
           "required" : true,
@@ -3118,10 +3118,6 @@ meta = [
   "summary" : "Check the format of a file against a schema",
   "description" : "Checks if the file has the necessary data structures as defined in a schema.",
   "test_resources" : [
-    {
-      "type" : "file",
-      "path" : "/resources_test/common/pancreas"
-    },
     {
       "type" : "python_script",
       "path" : "test.py",
@@ -3206,9 +3202,9 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/validation/check_dataset_with_schema",
     "viash_version" : "0.9.7",
-    "git_commit" : "673fa8f63ac620fd296b506ae2a741b027f979f2",
+    "git_commit" : "837c7a43e42e324bc4ca97eedf3182bca6d35d0e",
     "git_remote" : "https://github.com/openproblems-bio/openproblems",
-    "git_tag" : "v1.0.0-1445-g673fa8f6"
+    "git_tag" : "v1.0.0-1450-g837c7a43"
   },
   "package_config" : {
     "name" : "openproblems",
@@ -3217,14 +3213,12 @@ meta = [
     "info" : {
       "test_resources" : [
         {
-          "type" : "s3",
-          "path" : "s3://openproblems-data/resources_test/common",
-          "dest" : "resources_test/common"
+          "path" : "lamin://openproblems-bio/openproblems/artifact/iANCWlytPOdNqPTv0000",
+          "dest" : "resources_test/openproblems/task_results_v4"
         },
         {
-          "type" : "s3",
-          "path" : "s3://openproblems-data/resources_test/openproblems",
-          "dest" : "resources_test/openproblems"
+          "path" : "lamin://openproblems-bio/openproblems/artifact/8gS5evK2riIbyNwU0000",
+          "dest" : "resources_test/openproblems/task_results_v5"
         }
       ]
     },
@@ -3335,7 +3329,8 @@ schema_info_format = schema_info.get("format")
 assert schema_info_format, "Schema must contain a '.info.format' field"
 
 format_type = schema_info_format.get("type")
-assert format_type == "h5ad", ".info.format.type must be 'h5ad'"
+anndata_types = ["h5ad", "anndata_hdf5", "anndata_zarr"]
+assert format_type in anndata_types, f".info.format.type must be one of {anndata_types}"
 
 # create output data structure
 out = {
@@ -3345,7 +3340,9 @@ out = {
 }
 
 print('Load data', flush=True)
-if format_type == "h5ad":
+if format_type == "anndata_zarr":
+    data = ad.read_zarr(par['input'])
+elif format_type in anndata_types:
     data = ad.read_h5ad(par['input'])
 elif format_type == "csv":
     data = pd.read_csv(par['input'])
@@ -3362,7 +3359,7 @@ out = {
     "data_schema": "ok"
 }
 print("Check file against schema", flush=True)
-if format_type == "h5ad":
+if format_type in anndata_types:
     for struc, struc_fields in schema_info_format.items():
         if struc == "type":
             continue

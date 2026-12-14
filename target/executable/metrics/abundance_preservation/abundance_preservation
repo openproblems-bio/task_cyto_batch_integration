@@ -452,9 +452,9 @@ RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TR
   Rscript -e 'options(warn = 2); remotes::install_cran(c("dplyr", "docstring", "rlang", "vctrs", "lifecycle"), repos = "https://cran.rstudio.com")'
 
 LABEL org.opencontainers.image.description="Companion container for running component metrics abundance_preservation"
-LABEL org.opencontainers.image.created="2026-11-26T16:20:15Z"
+LABEL org.opencontainers.image.created="2026-12-14T02:09:41Z"
 LABEL org.opencontainers.image.source="https://github.com/openproblems-bio/task_cyto_batch_integration"
-LABEL org.opencontainers.image.revision="b9a0bcd5ced175a31a5e91f525496f45235f8635"
+LABEL org.opencontainers.image.revision="1e954efb346df0bd6c289e22f0f9060eab32d394"
 LABEL org.opencontainers.image.version="build_main"
 
 VIASHDOCKER
@@ -1164,7 +1164,7 @@ function interrupt {
 trap clean_up EXIT
 trap interrupt INT SIGINT
 cat > "\$tempscript" << 'VIASHMAIN'
-library(anndata, quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 library(FlowSOM, quietly = TRUE)
 library(flowCore, quietly = TRUE)
 
@@ -1217,14 +1217,14 @@ source(paste0(meta\$resources_dir, "/helper.R"))
 
 cat("Reading input files\\n")
 
-unintegrated <- anndata::read_h5ad(par[["input_unintegrated"]])
+unintegrated <- anndataR::read_h5ad(par[["input_unintegrated"]])
 
-integrated_s1 <- anndata::read_h5ad(par[["input_integrated_split1"]]) |>
+integrated_s1 <- anndataR::read_h5ad(par[["input_integrated_split1"]]) |>
   get_obs_var_for_integrated(u_adata = unintegrated, split_id = 1) |>
   subset_markers_tocorrect() |>
   subset_nocontrols()
 
-integrated_s2 <- anndata::read_h5ad(par[["input_integrated_split2"]]) |>
+integrated_s2 <- anndataR::read_h5ad(par[["input_integrated_split2"]]) |>
   get_obs_var_for_integrated(u_adata = unintegrated, split_id = 2) |>
   subset_markers_tocorrect() |>
   subset_nocontrols()
@@ -1233,7 +1233,7 @@ integrated_s2 <- anndata::read_h5ad(par[["input_integrated_split2"]]) |>
 # cluster matching) was pre-computed once per
 # dataset by the precompute_r_metric component.
 cat("Reading precomputed unintegrated results\\n")
-precomputed <- anndata::read_h5ad(par[["input_precomputed_r_metric"]])\$uns\$abundance_preservation
+precomputed <- anndataR::read_h5ad(par[["input_precomputed_r_metric"]])\$uns\$abundance_preservation
 precomputed_param <- precomputed\$parameters
 
 SIGNIFICANCE_THRESHOLD <- precomputed_param\$significance_threshold
@@ -1314,7 +1314,7 @@ cluster_da_split2 <- data.frame(
   stringsAsFactors = FALSE
 )
 
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
   shape = c(0L, 0L),
   uns = list(
     dataset_id = integrated_s1\$uns\$dataset_id,

@@ -3428,7 +3428,7 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/methods/rpca",
     "viash_version" : "0.9.7",
-    "git_commit" : "b9a0bcd5ced175a31a5e91f525496f45235f8635",
+    "git_commit" : "1e954efb346df0bd6c289e22f0f9060eab32d394",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {
@@ -3540,7 +3540,7 @@ def innerWorkflowFactory(args) {
   def rawScript = '''set -e
 tempscript=".viash_script.R"
 cat > "$tempscript" << VIASHMAIN
-requireNamespace("anndata", quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 requireNamespace("Seurat", quietly = TRUE)
 
 ## VIASH START
@@ -3591,7 +3591,7 @@ options(future.globals.maxSize = 25 * 1024^3)  # 25 GiB
 source(paste0(meta\\$resources_dir, "/helper_functions.R"))
 
 cat("Reading input files\\\\n")
-input_adata <- anndata::read_h5ad(par[["input"]]) |>
+input_adata <- anndataR::read_h5ad(par[["input"]]) |>
   subset_nocontrols()
 
 cat("Preparing input Anndata\\\\n")
@@ -3614,7 +3614,7 @@ seurat_objs <- lapply(batches, function(batch) {
         input_adata\\$var\\$to_correct
     ]
     # batch <- batches[1]
-    mat <- Matrix::as.matrix(adata_batch\\$layers["preprocessed"])
+    mat <- Matrix::as.matrix(adata_batch\\$layers[["preprocessed"]])
 
     # have to transpose so cells are columns..
     mat <- Matrix::t(mat)
@@ -3721,7 +3721,7 @@ batch_corrected_mat <- batch_corrected_mat[
 ]
 
 cat("Write output AnnData to file\\\\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
     obs = input_adata\\$obs[, integer(0)],
     var = input_adata\\$var[colnames(batch_corrected_mat), integer(0)],
     layers = list(integrated = batch_corrected_mat),

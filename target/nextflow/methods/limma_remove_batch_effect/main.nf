@@ -3358,7 +3358,7 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/methods/limma_remove_batch_effect",
     "viash_version" : "0.9.7",
-    "git_commit" : "b9a0bcd5ced175a31a5e91f525496f45235f8635",
+    "git_commit" : "1e954efb346df0bd6c289e22f0f9060eab32d394",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {
@@ -3470,7 +3470,7 @@ def innerWorkflowFactory(args) {
   def rawScript = '''set -e
 tempscript=".viash_script.R"
 cat > "$tempscript" << VIASHMAIN
-library(anndata)
+requireNamespace("anndataR", quietly = TRUE)
 requireNamespace("limma", quietly = TRUE)
 
 ## VIASH START
@@ -3516,7 +3516,7 @@ rm(.viash_orig_warn)
 source(paste0(meta\\$resources_dir, "/helper_functions.R"))
 
 cat("Reading input files\\\\n")
-input <- anndata::read_h5ad(par[["input"]]) |>
+input <- anndataR::read_h5ad(par[["input"]]) |>
   subset_nocontrols()
 
 cat("Subset data\\\\n")
@@ -3534,7 +3534,7 @@ output <- Matrix::t(output)
 output <- cbind(output, data_not_correct\\$layers[["preprocessed"]])
 
 cat("Write output AnnData to file\\\\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
   obs = input\\$obs[, integer(0)],
   var = input\\$var[colnames(output), integer(0)],
   layers = list(integrated = output),

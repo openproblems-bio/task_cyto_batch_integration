@@ -1,4 +1,4 @@
-library(anndata)
+requireNamespace("anndataR", quietly = TRUE)
 fix_batch_underscore_anynum <- function(x) {
     # Pattern: Batch followed by one or more digits, NOT followed by underscore
     pattern <- "(Batch\\d+)(?!_)"
@@ -29,7 +29,7 @@ add_original_id <- function(input) {
         new_mat <- cbind(new_mat, Original_ID = seq_len(nrow(new_mat)))
 
         # create new anndata
-        input <- anndata::AnnData(
+        input <- anndataR::AnnData(
             X = new_mat,
             obs = input$obs,
             var = old_var,
@@ -46,7 +46,7 @@ add_original_id <- function(input) {
         )
     } else {
         cat("Adding new Original_ID var\n")
-        input$layers["preprocessed"][, "Original_ID"] <- seq(1, dim(input)[1])
+        input$layers[["preprocessed"]][, "Original_ID"] <- seq(1, dim(input)[1])
     }
     return(input)
 }

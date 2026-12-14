@@ -449,9 +449,9 @@ RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TR
   Rscript -e 'options(warn = 2); remotes::install_url(c("https://cran.r-project.org/src/contrib/Archive/Seurat/Seurat_4.4.0.tar.gz", "https://cran.r-project.org/src/contrib/Archive/SeuratObject/SeuratObject_4.1.4.tar.gz"), repos = "https://cran.rstudio.com")'
 
 LABEL org.opencontainers.image.description="Companion container for running component methods rpca"
-LABEL org.opencontainers.image.created="2026-11-26T16:20:15Z"
+LABEL org.opencontainers.image.created="2026-12-14T02:09:41Z"
 LABEL org.opencontainers.image.source="https://github.com/satijalab/seurat"
-LABEL org.opencontainers.image.revision="b9a0bcd5ced175a31a5e91f525496f45235f8635"
+LABEL org.opencontainers.image.revision="1e954efb346df0bd6c289e22f0f9060eab32d394"
 LABEL org.opencontainers.image.version="build_main"
 
 VIASHDOCKER
@@ -1139,7 +1139,7 @@ function interrupt {
 trap clean_up EXIT
 trap interrupt INT SIGINT
 cat > "\$tempscript" << 'VIASHMAIN'
-requireNamespace("anndata", quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 requireNamespace("Seurat", quietly = TRUE)
 
 ## VIASH START
@@ -1190,7 +1190,7 @@ options(future.globals.maxSize = 25 * 1024^3)  # 25 GiB
 source(paste0(meta\$resources_dir, "/helper_functions.R"))
 
 cat("Reading input files\\n")
-input_adata <- anndata::read_h5ad(par[["input"]]) |>
+input_adata <- anndataR::read_h5ad(par[["input"]]) |>
   subset_nocontrols()
 
 cat("Preparing input Anndata\\n")
@@ -1213,7 +1213,7 @@ seurat_objs <- lapply(batches, function(batch) {
         input_adata\$var\$to_correct
     ]
     # batch <- batches[1]
-    mat <- Matrix::as.matrix(adata_batch\$layers["preprocessed"])
+    mat <- Matrix::as.matrix(adata_batch\$layers[["preprocessed"]])
 
     # have to transpose so cells are columns..
     mat <- Matrix::t(mat)
@@ -1320,7 +1320,7 @@ batch_corrected_mat <- batch_corrected_mat[
 ]
 
 cat("Write output AnnData to file\\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
     obs = input_adata\$obs[, integer(0)],
     var = input_adata\$var[colnames(batch_corrected_mat), integer(0)],
     layers = list(integrated = batch_corrected_mat),

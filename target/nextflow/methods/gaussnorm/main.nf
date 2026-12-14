@@ -3364,7 +3364,7 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/methods/gaussnorm",
     "viash_version" : "0.9.7",
-    "git_commit" : "b9a0bcd5ced175a31a5e91f525496f45235f8635",
+    "git_commit" : "1e954efb346df0bd6c289e22f0f9060eab32d394",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {
@@ -3477,7 +3477,7 @@ def innerWorkflowFactory(args) {
 tempscript=".viash_script.R"
 cat > "$tempscript" << VIASHMAIN
 library(flowCore)
-library(anndata)
+requireNamespace("anndataR", quietly = TRUE)
 library(flowStats)
 
 ## VIASH START
@@ -3528,17 +3528,16 @@ print(paste0("Using temp dir: ", tmp_path))
 on.exit(clean_temp_dir(tmp_path))
 
 cat("Reading input files\\\\n")
-adata <- anndata::read_h5ad(par[["input"]]) |> 
+adata <- anndataR::read_h5ad(par[["input"]]) |> 
   subset_nocontrols()
 markers_to_correct <- as.vector(adata\\$var\\$channel[adata\\$var\\$to_correct])
 
 cat("Creating FlowSet from Anndata\\\\n")
 fset <- anndata_to_fcs(adata)
-print(fset)
 
 cat("Run gaussNorm\\\\n")
 for(marker in markers_to_correct){
-  print(marker)
+  cat("Correcting marker: ", marker, "\\\\n")
   pass<- tryCatch({
     fset <- gaussNorm(fset, channel.names = marker)\\$flowset},
     error = function(e) {FALSE})
@@ -3551,8 +3550,13 @@ for(marker in markers_to_correct){
 # Concatenate all flowFrames in a FlowSet
 integrated_matrix <- fsApply(fset,exprs)
 
+# Need to match the colnames of the integrated matrix to the original adata.var_names
+# as otherwise anndataR will complain
+channel_to_colname_map <- setNames(adata\\$var_names, adata\\$var\\$channel)
+colnames(integrated_matrix) <- unname(channel_to_colname_map[colnames(integrated_matrix)])
+
 cat("Write output AnnData to file\\\\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
   obs = adata\\$obs[,integer(0)],
   var = adata\\$var[adata\\$var_names, integer(0)],
   layers = list(integrated = integrated_matrix),

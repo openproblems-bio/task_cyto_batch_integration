@@ -3578,7 +3578,7 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/metrics/flowsom_mapping_similarity",
     "viash_version" : "0.9.7",
-    "git_commit" : "b9a0bcd5ced175a31a5e91f525496f45235f8635",
+    "git_commit" : "1e954efb346df0bd6c289e22f0f9060eab32d394",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {
@@ -3690,7 +3690,7 @@ def innerWorkflowFactory(args) {
   def rawScript = '''set -e
 tempscript=".viash_script.R"
 cat > "$tempscript" << VIASHMAIN
-library(anndata, quietly = TRUE)
+requireNamespace("anndataR", quietly = TRUE)
 library(FlowSOM, quietly = TRUE)
 
 ## VIASH START
@@ -3739,19 +3739,18 @@ rm(.viash_orig_warn)
 
 source(paste0(meta\\$resources_dir, "/helper.R"))
 source(paste0(meta\\$resources_dir, "/helper_functions.R"))
-library(anndata)
 
-unintegrated <- anndata::read_h5ad(par[["input_unintegrated"]])
+unintegrated <- anndataR::read_h5ad(par[["input_unintegrated"]])
 
 # read and filter split 1 data
-integrated_s1 <- anndata::read_h5ad(par[["input_integrated_split1"]]) |>
+integrated_s1 <- anndataR::read_h5ad(par[["input_integrated_split1"]]) |>
   get_obs_var_for_integrated(unintegrated, split_id = 1) |>
   subset_markers_tocorrect() |>
   subset_nocontrols() |>
   remove_unlabelled()
 
 # read and filter split 2 data
-integrated_s2 <- anndata::read_h5ad(par[["input_integrated_split2"]]) |>
+integrated_s2 <- anndataR::read_h5ad(par[["input_integrated_split2"]]) |>
   get_obs_var_for_integrated(unintegrated, split_id = 2) |>
   subset_markers_tocorrect() |>
   subset_nocontrols() |>
@@ -3859,7 +3858,7 @@ for (donor in donor_list) {
 fs_mapping_similarity_avg <- mean(fs_mapping_similarity_all)
 
 cat("Write output AnnData to file\\\\n")
-output <- anndata::AnnData(
+output <- anndataR::AnnData(
   shape = c(0L, 0L),
   uns = list(
     dataset_id = integrated_s1\\$uns\\$dataset_id,

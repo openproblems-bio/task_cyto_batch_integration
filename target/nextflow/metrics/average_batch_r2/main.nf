@@ -3558,7 +3558,7 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/metrics/average_batch_r2",
     "viash_version" : "0.9.7",
-    "git_commit" : "b9a0bcd5ced175a31a5e91f525496f45235f8635",
+    "git_commit" : "1e954efb346df0bd6c289e22f0f9060eab32d394",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {
