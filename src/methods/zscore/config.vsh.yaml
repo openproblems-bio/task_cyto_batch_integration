@@ -1,0 +1,43 @@
+__merge__: ../../api/comp_method.yaml
+
+name: zscore
+label: Z-score
+summary: "Standardises each marker to mean 0 and standard deviation 1 separately per batch."
+description: |
+  For each marker and batch, compute the mean and standard deviation
+  for that marker using only the cells from that batch.
+  Then transform each value x using (x - mean) / standard deviation.
+  The implementation uses scikit-learn's StandardScaler, fitting one model per marker per batch.
+references:
+  doi:
+    - 10.1007/978-0-387-84858-7
+  bibtex:
+    - |
+      @book{hastie2009elements,
+        title={The Elements of Statistical Learning: Data Mining, Inference, and Prediction},
+        author={Hastie, Trevor and Tibshirani, Robert and Friedman, Jerome},
+        edition={2},
+        series={Springer Series in Statistics},
+        publisher={Springer New York},
+        year={2009},
+        doi={10.1007/978-0-387-84858-7}
+      }
+
+links:
+  documentation: https://github.com/openproblems-bio/task_cyto_batch_integration
+  repository: https://github.com/openproblems-bio/task_cyto_batch_integration
+
+resources:
+  - type: python_script
+    path: script.py
+  - path: /src/utils/helper_functions.py
+
+engines:
+  - type: docker
+    image: openproblems/base_python:1
+
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [lowtime, lowmem, lowcpu]

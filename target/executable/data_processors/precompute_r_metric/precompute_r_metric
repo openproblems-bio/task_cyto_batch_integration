@@ -452,9 +452,9 @@ RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TR
   Rscript -e 'options(warn = 2); remotes::install_cran(c("dplyr", "docstring", "rlang", "vctrs", "lifecycle"), repos = "https://cran.rstudio.com")'
 
 LABEL org.opencontainers.image.description="Companion container for running component data_processors precompute_r_metric"
-LABEL org.opencontainers.image.created="2026-12-15T10:02:58Z"
+LABEL org.opencontainers.image.created="2026-12-15T11:25:34Z"
 LABEL org.opencontainers.image.source="https://github.com/openproblems-bio/task_cyto_batch_integration"
-LABEL org.opencontainers.image.revision="9b23b8197964fd0ed3547b796d7f2ae399f5bf93"
+LABEL org.opencontainers.image.revision="3ca39a0ff7cd563b987d9647bc02e7da1af0b23b"
 LABEL org.opencontainers.image.version="build_main"
 
 VIASHDOCKER

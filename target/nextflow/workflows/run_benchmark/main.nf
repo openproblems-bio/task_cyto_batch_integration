@@ -3708,6 +3708,30 @@ meta = [
       }
     },
     {
+      "name" : "methods/minmax",
+      "repository" : {
+        "type" : "local"
+      }
+    },
+    {
+      "name" : "methods/percentile_normalisation",
+      "repository" : {
+        "type" : "local"
+      }
+    },
+    {
+      "name" : "methods/zscore",
+      "repository" : {
+        "type" : "local"
+      }
+    },
+    {
+      "name" : "methods/ratio_multiplication",
+      "repository" : {
+        "type" : "local"
+      }
+    },
+    {
       "name" : "metrics/emd",
       "repository" : {
         "type" : "local"
@@ -3806,7 +3830,7 @@ meta = [
     "engine" : "native",
     "output" : "target/nextflow/workflows/run_benchmark",
     "viash_version" : "0.9.7",
-    "git_commit" : "9b23b8197964fd0ed3547b796d7f2ae399f5bf93",
+    "git_commit" : "3ca39a0ff7cd563b987d9647bc02e7da1af0b23b",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {
@@ -3925,6 +3949,10 @@ include { gaussnorm } from "${meta.resources_dir}/../../../nextflow/methods/gaus
 include { cytonorm } from "${meta.resources_dir}/../../../nextflow/methods/cytonorm/main.nf"
 include { batchadjust } from "${meta.resources_dir}/../../../nextflow/methods/batchadjust/main.nf"
 include { rpca } from "${meta.resources_dir}/../../../nextflow/methods/rpca/main.nf"
+include { minmax } from "${meta.resources_dir}/../../../nextflow/methods/minmax/main.nf"
+include { percentile_normalisation } from "${meta.resources_dir}/../../../nextflow/methods/percentile_normalisation/main.nf"
+include { zscore } from "${meta.resources_dir}/../../../nextflow/methods/zscore/main.nf"
+include { ratio_multiplication } from "${meta.resources_dir}/../../../nextflow/methods/ratio_multiplication/main.nf"
 include { emd } from "${meta.resources_dir}/../../../nextflow/metrics/emd/main.nf"
 include { ratio_consistent_peaks } from "${meta.resources_dir}/../../../nextflow/metrics/ratio_consistent_peaks/main.nf"
 include { average_batch_r2 } from "${meta.resources_dir}/../../../nextflow/metrics/average_batch_r2/main.nf"
@@ -3958,6 +3986,10 @@ methods = [
   harmony,
   limma_remove_batch_effect,
   rpca,
+  minmax,
+  percentile_normalisation,
+  zscore,
+  ratio_multiplication
 ]
 
 // construct list of metrics

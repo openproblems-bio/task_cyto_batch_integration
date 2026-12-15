@@ -3743,7 +3743,7 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/data_processors/process_dataset",
     "viash_version" : "0.9.7",
-    "git_commit" : "9b23b8197964fd0ed3547b796d7f2ae399f5bf93",
+    "git_commit" : "3ca39a0ff7cd563b987d9647bc02e7da1af0b23b",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {
