@@ -110,7 +110,7 @@ dependencies:
   - name: control_methods/shuffle_integration_globally
   - name: control_methods/no_integration
   - name: control_methods/perfect_integration
-  - name: methods/harmonypy
+  - name: methods/harmony
   - name: methods/limma_remove_batch_effect
   - name: methods/combat
   - name: methods/cycombine

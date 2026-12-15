@@ -91,12 +91,12 @@ output = ad.AnnData(
         "dataset_id": dataset_id,
         "method_id": method_id,
         "metric_ids": [
-            "emd_mean_ct_horiz",
-            "emd_mean_ct_vert",
+            "emd_mean_horiz",
+            "emd_mean_vert",
         ],
         "metric_values": [
-            emd_horz[emd_helper.KEY_MEAN_EMD_CT],
-            emd_vert[emd_helper.KEY_MEAN_EMD_CT],
+            emd_horz[emd_helper.KEY_MEAN_EMD],
+            emd_vert[emd_helper.KEY_MEAN_EMD],
         ],
         "emd_values": {
             "emd_values_horiz": emd_horz[emd_helper.KEY_EMD_HORZ_PER_DONOR],

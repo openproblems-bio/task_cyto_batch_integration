@@ -35,10 +35,13 @@ adata.uns["goal_batch"] = 1
 adata.uns["dataset_id"] = "$DATASET_ID"
 adata.uns["dataset_name"] = "Human Blood Mass Cytometry"
 
-# rename values
-adata.uns["parameter_som_xdim"] = int(adata.uns.pop("parameter_flowsom_xdim"))
-adata.uns["parameter_som_ydim"] = int(adata.uns.pop("parameter_flowsom_ydim"))
-adata.uns["parameter_num_clusters"] = int(adata.uns.pop("parameter_flowsom_nclus"))
+# make sure batch obs is string
+adata.obs["batch"] = adata.obs["batch"].astype(str)
+
+# update clustering parameters
+adata.uns["parameter_som_xdim"] = int(20)
+adata.uns["parameter_som_ydim"] = int(20)
+adata.uns["parameter_num_clusters"] = int(40)
 
 # make sure the output is compressed
 adata.write_h5ad("$OUTPUT_DIR/common_dataset.h5ad", compression='gzip')
