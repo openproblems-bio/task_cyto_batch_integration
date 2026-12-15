@@ -453,9 +453,9 @@ RUN Rscript -e 'options(warn = 2); if (!requireNamespace("remotes", quietly = TR
   Rscript -e 'options(warn = 2); remotes::install_github(c("saeyslab/cytoNorm", "saeyslab/FlowSOM"), repos = "https://cran.rstudio.com")'
 
 LABEL org.opencontainers.image.description="Companion container for running component methods cytonorm"
-LABEL org.opencontainers.image.created="2026-12-15T11:25:33Z"
+LABEL org.opencontainers.image.created="2026-12-15T15:00:34Z"
 LABEL org.opencontainers.image.source="https://github.com/saeyslab/CytoNorm"
-LABEL org.opencontainers.image.revision="3ca39a0ff7cd563b987d9647bc02e7da1af0b23b"
+LABEL org.opencontainers.image.revision="753a7c3a3718ba451896d592a8007df813521461"
 LABEL org.opencontainers.image.version="build_main"
 
 VIASHDOCKER

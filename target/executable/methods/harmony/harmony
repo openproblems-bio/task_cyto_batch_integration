@@ -449,9 +449,9 @@ RUN pip install --upgrade pip && \
   pip install --upgrade --no-cache-dir "harmonypy>=2.1.0"
 
 LABEL org.opencontainers.image.description="Companion container for running component methods harmony"
-LABEL org.opencontainers.image.created="2026-12-15T11:25:33Z"
+LABEL org.opencontainers.image.created="2026-12-15T15:00:33Z"
 LABEL org.opencontainers.image.source="https://github.com/slowkow/harmonypy"
-LABEL org.opencontainers.image.revision="3ca39a0ff7cd563b987d9647bc02e7da1af0b23b"
+LABEL org.opencontainers.image.revision="753a7c3a3718ba451896d592a8007df813521461"
 LABEL org.opencontainers.image.version="build_main"
 
 VIASHDOCKER

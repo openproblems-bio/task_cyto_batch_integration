@@ -3202,9 +3202,9 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/validation/check_dataset_with_schema",
     "viash_version" : "0.9.7",
-    "git_commit" : "837c7a43e42e324bc4ca97eedf3182bca6d35d0e",
+    "git_commit" : "f22875d474ee4e385625494c8c6cb60195b351fc",
     "git_remote" : "https://github.com/openproblems-bio/openproblems",
-    "git_tag" : "v1.0.0-1450-g837c7a43"
+    "git_tag" : "v1.0.0-1453-gf22875d4"
   },
   "package_config" : {
     "name" : "openproblems",
