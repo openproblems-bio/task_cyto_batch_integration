@@ -114,6 +114,7 @@ dependencies:
   - name: methods/limma_remove_batch_effect
   - name: methods/combat
   - name: methods/cycombine
+  - name: methods/cyto_anchor_spline
   - name: methods/gaussnorm
   - name: methods/cytonorm
   - name: methods/batchadjust
