@@ -3463,7 +3463,7 @@ meta = [
         "name" : "iLisi",
         "label" : "iLisi",
         "summary" : "Integration Lisi score.",
-        "description" : "Compute the integration local inverse simpson index (iLISI) for each cell, then return the median \nas the final score. \n",
+        "description" : "Compute the integration local inverse simpson index (iLISI) for each cell, using batch as the label.\nA score of 0 means each cell's neighbours all come from one batch.\nA score of 1 means the neighbours are evenly mixed across all batches.\nThis is done separately for split 1 and split 2, and the final score is the mean of the two.\n",
         "references" : {
           "doi" : [
             "10.1038/s41592-019-0619-0"
@@ -3484,7 +3484,7 @@ meta = [
         "name" : "cLisi",
         "label" : "cLisi",
         "summary" : "Cell type Lisi score.",
-        "description" : "Compute the cell type local inverse simpson index (cLISI) for each cell, then return the median \nas the final score. \n",
+        "description" : "Compute the cell type local inverse simpson index (cLISI) for each cell, using cell type as the label.\nA score of 1 means each cell's neighbours are all of its own cell type.\nA score of 0 means the neighbours are evenly mixed across all cell types.\nThis is done separately for split 1 and split 2, and the final score is the mean of the two.\n",
         "references" : {
           "doi" : [
             "10.1038/s41592-019-0619-0"
@@ -3609,7 +3609,7 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/metrics/lisi",
     "viash_version" : "0.9.7",
-    "git_commit" : "1e954efb346df0bd6c289e22f0f9060eab32d394",
+    "git_commit" : "9b23b8197964fd0ed3547b796d7f2ae399f5bf93",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {

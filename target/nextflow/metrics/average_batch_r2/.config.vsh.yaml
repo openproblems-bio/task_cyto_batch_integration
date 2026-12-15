@@ -310,7 +310,7 @@ test_resources:
   dest: "resources_test/task_cyto_batch_integration/mouse_spleen_flow_cytometry_subset"
 info:
   metrics:
-  - name: "average_batch_r2_ct"
+  - name: "average_batch_r2"
     label: "Average Batch R-squared"
     summary: "Quantifies how strongly the batch covariate explains the variance in\
       \ the data among technical replicates after correction (by taking into account\
@@ -328,12 +328,9 @@ info:
       \ $x_{\\mathrm{split1}}$ and $x_{\\mathrm{split2}}$ are the two technical replicates\
       \ that have been batch-corrected. Technical replicates belong to different batches.\n\
       * $M$ is the number of markers\n* $C$ is the number of cell types\n* $B$ is\
-      \ the batch covariate\n\n\nA high value of $\\overline{R^2_B}_{global}$ or $\\\
-      overline{R^2_B}_{cell\\ type}$ indicates that the batch variable explains a\
-      \ large portion of the variance in the data, which indicates a higher level\
-      \ of batch effects.\nA good performance on $\\overline{R^2_B}_{global}$ but\
-      \ not on $\\overline{R^2_B}_{cell\\ type}$ might indicate that the batch effect\
-      \ correction is not addressing cell type specific batch effects.\n"
+      \ the batch covariate\n\n\nA high value of $\\overline{R^2_B}_{cell\\ type}$\
+      \ indicates that the batch variable explains a large portion of the variance\
+      \ in the data, which indicates a higher level of batch effects.\n"
     references:
       bibtex:
       - "@book{draper1998applied,\ntitle={Applied regression analysis},\nauthor={Draper,\
@@ -407,7 +404,7 @@ build_info:
   output: "target/nextflow/metrics/average_batch_r2"
   executable: "target/nextflow/metrics/average_batch_r2/main.nf"
   viash_version: "0.9.7"
-  git_commit: "1e954efb346df0bd6c289e22f0f9060eab32d394"
+  git_commit: "9b23b8197964fd0ed3547b796d7f2ae399f5bf93"
   git_remote: "https://github.com/openproblems-bio/task_cyto_batch_integration"
 package_config:
   name: "task_cyto_batch_integration"

@@ -3460,10 +3460,10 @@ meta = [
   "info" : {
     "metrics" : [
       {
-        "name" : "average_batch_r2_ct",
+        "name" : "average_batch_r2",
         "label" : "Average Batch R-squared",
         "summary" : "Quantifies how strongly the batch covariate explains the variance in the data among technical replicates after correction (by taking into account cell type effect).",
-        "description" : "First, a simple linear model is fitted for each paired sample and marker to determine the fraction of variance ($R^{2}$) explained by the batch covariate $B$.\nThe average batch R-squared is then computed as the average of the $R^{2}$ values across all paired samples, markers, cell types.\nAs a result, $\\\\overline{R^2_B}_{cell\\\\ type}$ quantifies how much of the total variability in the data is driven by batch effects. Consequently, lower values are desirable.\n\n$\\\\overline{R^2_B}_{cell\\\\ type} = \\\\frac{1}{N*C*M}\\\\sum_{\\\\substack{(x_{\\\\mathrm{split1}},\\\\,x_{\\\\mathrm{split2}})\\\\\\\\ \\\\textit{paired samples}}}^{N} \\\\sum_{j=1}^{C} \\\\sum_{i=1}^{M}\\\\,R^2\\\\!\\\\bigl(\\\\mathrm{marker}_i \\\\mid B\\\\bigr)$\n\nWhere:\n\n* $N$ is the number of paired samples, where $x_{\\\\mathrm{split1}}$ and $x_{\\\\mathrm{split2}}$ are the two technical replicates that have been batch-corrected. Technical replicates belong to different batches.\n* $M$ is the number of markers\n* $C$ is the number of cell types\n* $B$ is the batch covariate\n\n\nA high value of $\\\\overline{R^2_B}_{global}$ or $\\\\overline{R^2_B}_{cell\\\\ type}$ indicates that the batch variable explains a large portion of the variance in the data, which indicates a higher level of batch effects.\nA good performance on $\\\\overline{R^2_B}_{global}$ but not on $\\\\overline{R^2_B}_{cell\\\\ type}$ might indicate that the batch effect correction is not addressing cell type specific batch effects.\n",
+        "description" : "First, a simple linear model is fitted for each paired sample and marker to determine the fraction of variance ($R^{2}$) explained by the batch covariate $B$.\nThe average batch R-squared is then computed as the average of the $R^{2}$ values across all paired samples, markers, cell types.\nAs a result, $\\\\overline{R^2_B}_{cell\\\\ type}$ quantifies how much of the total variability in the data is driven by batch effects. Consequently, lower values are desirable.\n\n$\\\\overline{R^2_B}_{cell\\\\ type} = \\\\frac{1}{N*C*M}\\\\sum_{\\\\substack{(x_{\\\\mathrm{split1}},\\\\,x_{\\\\mathrm{split2}})\\\\\\\\ \\\\textit{paired samples}}}^{N} \\\\sum_{j=1}^{C} \\\\sum_{i=1}^{M}\\\\,R^2\\\\!\\\\bigl(\\\\mathrm{marker}_i \\\\mid B\\\\bigr)$\n\nWhere:\n\n* $N$ is the number of paired samples, where $x_{\\\\mathrm{split1}}$ and $x_{\\\\mathrm{split2}}$ are the two technical replicates that have been batch-corrected. Technical replicates belong to different batches.\n* $M$ is the number of markers\n* $C$ is the number of cell types\n* $B$ is the batch covariate\n\n\nA high value of $\\\\overline{R^2_B}_{cell\\\\ type}$ indicates that the batch variable explains a large portion of the variance in the data, which indicates a higher level of batch effects.\n",
         "references" : {
           "bibtex" : [
             "@book{draper1998applied,\ntitle={Applied regression analysis},\nauthor={Draper, Norman R and Smith, Harry},\npublisher={John Wiley \\\\& Sons}\n}\n"
@@ -3558,7 +3558,7 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/metrics/average_batch_r2",
     "viash_version" : "0.9.7",
-    "git_commit" : "1e954efb346df0bd6c289e22f0f9060eab32d394",
+    "git_commit" : "9b23b8197964fd0ed3547b796d7f2ae399f5bf93",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {
@@ -3716,6 +3716,7 @@ from helper import batch_r2
 from helper_functions import (
     get_obs_var_for_integrated,
     remove_unlabelled,
+    sanitise_names,
     subset_markers_tocorrect,
     subset_nocontrols,
 )
@@ -3765,21 +3766,23 @@ for donor in donor_list:
         r2_list, marker_list = batch_r2(s1_view_ct, s2_view_ct)
 
         marker_list = [ct + "_" + donor + "_" + x for x in marker_list]
+        # These become the keys of r2_collection, which h5ad cannot store if they contain "/".
+        marker_list = sanitise_names(marker_list)
         r2_info = [*r2_info, *marker_list]
         r2_values = [*r2_values, *r2_list]
 
-average_batch_r2_ct = np.mean(r2_values)
-r2_collection_ct = dict(zip(r2_info, r2_values))  # kept for debugging only
-print("average_batch_r2_ct", average_batch_r2_ct)
+average_batch_r2 = np.mean(r2_values)
+r2_collection = dict(zip(r2_info, r2_values))  # kept for debugging only
+print("average_batch_r2", average_batch_r2)
 
 print("Write output AnnData to file", flush=True)
 output = ad.AnnData(
     uns={
         "dataset_id": integrated_s1.uns["dataset_id"],
         "method_id": integrated_s1.uns["method_id"],
-        "metric_ids": ["average_batch_r2_ct"],
-        "metric_values": [average_batch_r2_ct],
-        "r2_collection_ct": r2_collection_ct,
+        "metric_ids": ["average_batch_r2"],
+        "metric_values": [average_batch_r2],
+        "r2_collection": r2_collection,
     }
 )
 output.write_h5ad(par["output"], compression="gzip")

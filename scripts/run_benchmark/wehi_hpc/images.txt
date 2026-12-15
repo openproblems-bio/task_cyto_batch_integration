@@ -7,7 +7,7 @@ docker://ghcr.io/openproblems-bio/task_cyto_batch_integration/methods/combat:bui
 docker://ghcr.io/openproblems-bio/task_cyto_batch_integration/methods/cycombine:build_setup_run_hpc
 docker://ghcr.io/openproblems-bio/task_cyto_batch_integration/methods/cytonorm:build_setup_run_hpc
 docker://ghcr.io/openproblems-bio/task_cyto_batch_integration/methods/gaussnorm:build_setup_run_hpc
-docker://ghcr.io/openproblems-bio/task_cyto_batch_integration/methods/harmonypy:build_setup_run_hpc
+docker://ghcr.io/openproblems-bio/task_cyto_batch_integration/methods/harmony:build_setup_run_hpc
 docker://ghcr.io/openproblems-bio/task_cyto_batch_integration/methods/limma_remove_batch_effect:build_setup_run_hpc
 docker://ghcr.io/openproblems-bio/task_cyto_batch_integration/methods/rpca:build_setup_run_hpc
 docker://ghcr.io/openproblems-bio/task_cyto_batch_integration/metrics/average_batch_r2:build_setup_run_hpc

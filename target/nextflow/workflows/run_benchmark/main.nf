@@ -3660,7 +3660,7 @@ meta = [
       }
     },
     {
-      "name" : "methods/harmonypy",
+      "name" : "methods/harmony",
       "repository" : {
         "type" : "local"
       }
@@ -3806,7 +3806,7 @@ meta = [
     "engine" : "native",
     "output" : "target/nextflow/workflows/run_benchmark",
     "viash_version" : "0.9.7",
-    "git_commit" : "1e954efb346df0bd6c289e22f0f9060eab32d394",
+    "git_commit" : "9b23b8197964fd0ed3547b796d7f2ae399f5bf93",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {
@@ -3917,7 +3917,7 @@ include { precompute_r_metric } from "${meta.resources_dir}/../../../nextflow/da
 include { shuffle_integration_globally } from "${meta.resources_dir}/../../../nextflow/control_methods/shuffle_integration_globally/main.nf"
 include { no_integration } from "${meta.resources_dir}/../../../nextflow/control_methods/no_integration/main.nf"
 include { perfect_integration } from "${meta.resources_dir}/../../../nextflow/control_methods/perfect_integration/main.nf"
-include { harmonypy } from "${meta.resources_dir}/../../../nextflow/methods/harmonypy/main.nf"
+include { harmony } from "${meta.resources_dir}/../../../nextflow/methods/harmony/main.nf"
 include { limma_remove_batch_effect } from "${meta.resources_dir}/../../../nextflow/methods/limma_remove_batch_effect/main.nf"
 include { combat } from "${meta.resources_dir}/../../../nextflow/methods/combat/main.nf"
 include { cycombine } from "${meta.resources_dir}/../../../nextflow/methods/cycombine/main.nf"
@@ -3955,7 +3955,7 @@ methods = [
   gaussnorm,
   batchadjust,
   cytonorm,
-  harmonypy,
+  harmony,
   limma_remove_batch_effect,
   rpca,
 ]

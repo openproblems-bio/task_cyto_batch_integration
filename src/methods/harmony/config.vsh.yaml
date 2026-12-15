@@ -1,7 +1,7 @@
 __merge__: ../../api/comp_method.yaml
 
-name: harmonypy
-label: Harmonypy
+name: harmony
+label: Harmony
 summary: "Harmonypy is a port of the harmony R package"
 description: |
   Harmony is a general-purpose R package with an efficient algorithm for integrating multiple data sets. 
@@ -26,11 +26,10 @@ engines:
     setup:
       - type: python
         packages:
-          - harmonypy>=0.2.0
-          - torch
+          - harmonypy>=2.1.0
 
 runners:
   - type: executable
   - type: nextflow
     directives:
-      label: [midtime,midmem,lowcpu]
+      label: [midtime,midmem,midcpu]

@@ -3490,7 +3490,7 @@ meta = [
     "engine" : "docker",
     "output" : "target/nextflow/methods/cytonorm",
     "viash_version" : "0.9.7",
-    "git_commit" : "1e954efb346df0bd6c289e22f0f9060eab32d394",
+    "git_commit" : "9b23b8197964fd0ed3547b796d7f2ae399f5bf93",
     "git_remote" : "https://github.com/openproblems-bio/task_cyto_batch_integration"
   },
   "package_config" : {

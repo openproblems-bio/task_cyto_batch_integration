@@ -212,3 +212,20 @@ def preprocess_adata_for_evaluation(adata: ad.AnnData) -> ad.AnnData:
     adata = remove_unlabelled(adata)
     adata = subset_markers_tocorrect(adata)
     return adata
+
+
+def sanitise_names(names: list[str]) -> list[str]:
+    """
+    Replace every "/" in a list of names with "_".
+
+    This is needed because h5ad files do not allow "/" in the keys of a dict
+    or in the column names of a data frame.
+    A marker like "F4/80#BV786" causes an error when it is written to the h5ad file.
+
+    Args:
+        names: (names) names that may contain "/", e.g. marker names.
+
+    Returns:
+        (names) the same names, with "/" replaced by "_".
+    """
+    return [name.replace("/", "_") for name in names]

@@ -6,7 +6,7 @@ name: average_batch_r2
 # Metadata for your component
 info:
   metrics:
-    - name: average_batch_r2_ct
+    - name: average_batch_r2
       # A relatively short label, used when rendering visualisarions (required)
       label: Average Batch R-squared
       # A one sentence summary of how this metric works (required). Used when 
@@ -29,8 +29,7 @@ info:
         * $B$ is the batch covariate
 
 
-        A high value of $\overline{R^2_B}_{global}$ or $\overline{R^2_B}_{cell\ type}$ indicates that the batch variable explains a large portion of the variance in the data, which indicates a higher level of batch effects.
-        A good performance on $\overline{R^2_B}_{global}$ but not on $\overline{R^2_B}_{cell\ type}$ might indicate that the batch effect correction is not addressing cell type specific batch effects.
+        A high value of $\overline{R^2_B}_{cell\ type}$ indicates that the batch variable explains a large portion of the variance in the data, which indicates a higher level of batch effects.
 
       references:
         bibtex:
