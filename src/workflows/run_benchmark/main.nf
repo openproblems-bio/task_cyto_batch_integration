@@ -21,6 +21,10 @@ methods = [
   harmony,
   limma_remove_batch_effect,
   rpca,
+  minmax,
+  percentile_normalisation,
+  zscore,
+  ratio_multiplication
 ]
 
 // construct list of metrics
