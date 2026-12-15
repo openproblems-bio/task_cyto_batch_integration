@@ -49,6 +49,6 @@ HERE
 
 # only run this if you have access to the openproblems-data bucket
 aws s3 sync --profile op \
-  resources/datasets_raw/lille_spectral_flow_cytometry \
-  s3://openproblems-data/resources/task_cyto_batch_integration/datasets_raw/lille_spectral_flow_cytometry/ \
+  resources/datasets_raw/mouse_spleen_spectral_flow_cytometry \
+  s3://openproblems-data/resources/task_cyto_batch_integration/datasets_raw/mouse_spleen_spectral_flow_cytometry/ \
   --delete --dryrun
