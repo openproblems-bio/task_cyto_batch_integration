@@ -19,8 +19,10 @@ info:
       label: iLisi
       summary: "Integration Lisi score."
       description: |
-        Compute the integration local inverse simpson index (iLISI) for each cell, then return the median 
-        as the final score. 
+        Compute the integration local inverse simpson index (iLISI) for each cell, using batch as the label.
+        A score of 0 means each cell's neighbours all come from one batch.
+        A score of 1 means the neighbours are evenly mixed across all batches.
+        This is done separately for split 1 and split 2, and the final score is the mean of the two.
       references:
         doi: 
           - 10.1038/s41592-019-0619-0
@@ -53,8 +55,10 @@ info:
       label: cLisi
       summary: "Cell type Lisi score."
       description: |
-        Compute the cell type local inverse simpson index (cLISI) for each cell, then return the median 
-        as the final score. 
+        Compute the cell type local inverse simpson index (cLISI) for each cell, using cell type as the label.
+        A score of 1 means each cell's neighbours are all of its own cell type.
+        A score of 0 means the neighbours are evenly mixed across all cell types.
+        This is done separately for split 1 and split 2, and the final score is the mean of the two.
       references:
         doi: 
           - 10.1038/s41592-019-0619-0

@@ -78,13 +78,13 @@ viash run src/data_processors/precompute_r_metric/config.vsh.yaml -- \
 
 # run one method
 echo "Running one method on split 1"
-viash run src/methods/harmonypy/config.vsh.yaml -- \
+viash run src/methods/harmony/config.vsh.yaml -- \
   --input $DATASET_DIR/censored_split1.h5ad \
   --output $DATASET_DIR/integrated_split1.h5ad
 
 # run one method
 echo "Running one method on split 2"
-viash run src/methods/harmonypy/config.vsh.yaml -- \
+viash run src/methods/harmony/config.vsh.yaml -- \
   --input $DATASET_DIR/censored_split2.h5ad \
   --output $DATASET_DIR/integrated_split2.h5ad
 

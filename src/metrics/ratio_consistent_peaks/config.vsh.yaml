@@ -18,7 +18,7 @@ info:
       # Can contain only lowercase letters or underscores.
     - name: ratio_consistent_peaks
       label: Ratio Consistent Peaks
-      summary: "Ratio of the number of cell‑type marker‑expression peaks between unintegrated and batch-integrated data."
+      summary: "Ratio of consistent peaks in marker expression between unintegrated and batch integrated data."
       description: |
         The metric compares the number of cell type specific marker expression peaks between unintegrated and batch integrated data.
         The number of peaks is calculated using the `scipy.signal.find_peaks` function.

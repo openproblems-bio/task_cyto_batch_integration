@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import wasserstein_distance
 
-KEY_MEAN_EMD_CT = "mean_emd_ct"
+KEY_MEAN_EMD = "mean_emd"
 KEY_EMD_VERT_MAT_split1 = "emd_vert_mat_split1"
 KEY_EMD_VERT_MAT_split2 = "emd_vert_mat_split2"
 KEY_EMD_HORZ_PER_DONOR = "emd_horz_per_donor"
@@ -24,7 +24,7 @@ def calculate_vertical_emd(
 
     Returns:
         dict: a dictionary containing the following elements.
-            "mean_emd_ct": np.float32: mean emd value computed from a flattened data frame containing
+            "mean_emd": np.float32: mean emd value computed from a flattened data frame containing
                 mean emd computed for every marker and cell type across all pairing two samples from the same group.
             "emd_split1_long": pd.DataFrame or np.nan: a long format dataframe where each row is a combination of
                 first_sample, second_sample, cell_type, and markers.
@@ -47,7 +47,7 @@ def calculate_vertical_emd(
     )
 
     # safeguard
-    mean_emd_ct = np.nan
+    mean_emd = np.nan
 
     print("Computing mean vertical EMD", flush=True)
 
@@ -65,14 +65,14 @@ def calculate_vertical_emd(
         # so don't just subset to markers_to_assess!
 
         # mean cell type emd across all sample combinations, markers, and splits
-        mean_emd_ct = np.nanmean(
+        mean_emd = np.nanmean(
             emd_long.drop(columns=["cell_type", "first_sample", "second_sample"])
             .to_numpy()
             .flatten()
         )
 
     return {
-        KEY_MEAN_EMD_CT: mean_emd_ct,
+        KEY_MEAN_EMD: mean_emd,
         KEY_EMD_VERT_MAT_split1: emd_split1_long,
         KEY_EMD_VERT_MAT_split2: emd_split2_long,
     }
@@ -203,9 +203,9 @@ def calculate_horizontal_emd(
 
     Returns:
         dict: a dictionary containing the following elements.
-            "mean_emd_ct": np.float32: mean emd value computed from a flattened data frame containing
+            "mean_emd": np.float32: mean emd value computed from a flattened data frame containing
                 mean emd computed for every marker and cell type across all pairs of samples from a given donor.
-            "max_emd_ct": np.float32: max emd value computed from a flattened data frame containing
+            "max_emd": np.float32: max emd value computed from a flattened data frame containing
                 max emd computed for every marker and cell type across all pairs of samples from a given donor.
             "emd_wide_dfs": pd.Dataframe showing emd value for each pair of sample
                 and marker at either cell type level or global.
@@ -269,7 +269,7 @@ def calculate_horizontal_emd(
 
     # compute the mean and max per ct and for global.
     print("Computing mean and max horizontal EMD", flush=True)
-    mean_emd_ct = np.nanmean(
+    mean_emd = np.nanmean(
         emd_per_donor_per_ct.drop(columns=["cell_type", "donor"]).values
     )
 
@@ -279,7 +279,7 @@ def calculate_horizontal_emd(
     )
 
     return {
-        KEY_MEAN_EMD_CT: mean_emd_ct,
+        KEY_MEAN_EMD: mean_emd,
         KEY_EMD_HORZ_PER_DONOR: emd_per_donor_per_ct,
     }
 
