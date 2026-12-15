@@ -301,4 +301,4 @@
 
 * Updated anndata version to 0.12 in lisi metric to support NULL writing (PR #139)
 
-* Fix bug in the lille create resources script where the upload folder was not following dataset id (PR #156)
+* Fix bug in the lille create resources script where the upload folder was not following dataset id (PR #158)
